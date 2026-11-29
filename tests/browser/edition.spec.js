@@ -14,6 +14,8 @@ test("keyboard controls clear fog and scrub an errand independently of school pi
           .data[3],
     );
   await expect.poll(opacity).toBeGreaterThan(0);
+  await page.locator("#motion").click();
+  await expect(page.locator("#motion")).toHaveAttribute("aria-pressed", "true");
   const before = await opacity();
   await canvas.hover();
   await expect.poll(opacity).toBeLessThan(before);
@@ -82,6 +84,11 @@ test("voice dialog reflows and passes accessibility checks at phone width", asyn
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/?demo=1");
   await page.locator("#talk").click();
+  await page
+    .locator("#dialog")
+    .evaluate((el) =>
+      Promise.all(el.getAnimations().map((animation) => animation.finished)),
+    );
   const scan = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();

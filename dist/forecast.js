@@ -1,4 +1,5 @@
 import { compareHours, dateLabel, hourLabel } from "./air.js";
+import { matchesPickup } from "./constraints.js";
 import { level } from "./model.js";
 import { $, element, setOptions } from "./ui.js";
 
@@ -9,14 +10,16 @@ export function showForecast(air) {
   const label = (t) => (sample ? hourLabel(t) : dateLabel(t));
   const hours = air.hours;
   const depart = $("departure");
+  const prior = depart.value;
   setOptions(
     depart,
     hours.map((h) => [label(h.time), h.time]),
   );
+  if (hours.some((h) => h.time === Number(prior))) depart.value = prior;
   depart.disabled = $("flex").disabled = !hours.length;
   $("forecast-label").textContent = sample
     ? "ILLUSTRATIVE HOURS · US AQI"
-    : "NEXT 12 HOURS · MODELLED US AQI";
+    : "MODELLED HOURS · US AQI";
   $("forecast-source").textContent = sample
     ? "Illustrative winter scenario. All hours are in India Standard Time."
     : "CAMS via Open-Meteo. Times include the date when the forecast crosses midnight.";
@@ -31,23 +34,20 @@ export function showForecast(air) {
       return row;
     }),
   );
-  const max = Math.max(50, ...hours.map((h) => h.aq));
+  const ticks = hours
+    .map((h, i) => ({ h, i }))
+    .filter(
+      ({ i }) =>
+        i === 0 ||
+        i === hours.length - 1 ||
+        (i % 3 === 0 && i < hours.length - 2),
+    );
   $("hour-chart").replaceChildren(
-    ...hours
-      .filter((_, i) => i % 2 === 0)
-      .map((h) => {
-        const li = element("li");
-        const bar = element("meter");
-        bar.min = 0;
-        bar.max = max;
-        bar.value = h.aq;
-        li.append(
-          element("b", h.aq),
-          bar,
-          element("small", hourLabel(h.time).replace(":00", "")),
-        );
-        return li;
-      }),
+    ...ticks.map(({ h, i }) => {
+      const li = element("li", hourLabel(h.time).replace(":00", ""));
+      li.style.left = (100 * i) / Math.max(1, hours.length - 1) + "%";
+      return li;
+    }),
   );
   const range = $("errand-hour"),
     pickup = $("pickup");
@@ -58,19 +58,49 @@ export function showForecast(air) {
     update();
   };
   pickup.oninput = update;
-  function update() {
+  const apply = $("apply-best");
+  let undo;
+  const redraw = () =>
+    drawAirChart(
+      $("air-curve"),
+      hours,
+      depart.selectedIndex,
+      pickup.value,
+      Number($("flex").value),
+    );
+  function step(delta) {
+    depart.selectedIndex = Math.min(
+      hours.length - 1,
+      Math.max(0, depart.selectedIndex + delta),
+    );
+    update();
+  }
+  $("earlier").onclick = () => step(-1);
+  $("later").onclick = () => step(1);
+  function update(keepUndo = false) {
+    if (keepUndo !== true) undo = undefined;
+    apply.hidden = true;
+    $("suggestion-title").textContent = "Departure comparison";
+    $("earlier").disabled = !hours.length || depart.selectedIndex <= 0;
+    $("later").disabled =
+      !hours.length || depart.selectedIndex >= hours.length - 1;
     range.value = String(Math.max(0, depart.selectedIndex));
     $("errand-label").textContent = hours[depart.selectedIndex]
       ? hourLabel(hours[depart.selectedIndex].time) + " IST"
       : "No hours available";
-    range.setAttribute("aria-valuetext", $("errand-label").textContent);
-    drawAirChart($("air-curve"), hours, depart.selectedIndex, pickup.value);
+    range.setAttribute(
+      "aria-valuetext",
+      hours[depart.selectedIndex]
+        ? label(hours[depart.selectedIndex].time) +
+            ", US AQI " +
+            hours[depart.selectedIndex].aq
+        : $("errand-label").textContent,
+    );
+    redraw();
     const chosen = hours[depart.selectedIndex];
-    const pinned = pickup.value.split(":").map(Number);
-    const same = (row) =>
-      pickup.value &&
-      Math.floor((row.time + 19800) / 60) % 1440 === pinned[0] * 60 + pinned[1];
+    const same = (row) => matchesPickup(row.time, pickup.value);
     if (chosen && same(chosen)) {
+      $("suggestion-title").textContent = "Pickup is fixed";
       $("window-result").textContent =
         "This departure coincides with school pickup. Keep pickup fixed and choose another market hour.";
       return;
@@ -87,6 +117,29 @@ export function showForecast(air) {
       return;
     }
     const { start, best, difference, count } = result;
+    $("suggestion-title").textContent =
+      difference > 0
+        ? "Lower forecast at " + hourLabel(best.time)
+        : "Your selected departure";
+    if (difference > 0 || undo) {
+      apply.hidden = false;
+      apply.textContent = undo
+        ? "Undo time change"
+        : "Use " + hourLabel(best.time);
+      apply.onclick = () => {
+        if (undo) {
+          depart.value = undo.departure;
+          $("flex").value = undo.flex;
+          update();
+        } else {
+          undo = { departure: depart.value, flex: $("flex").value };
+          depart.value = String(best.time);
+          $("flex").value = "0";
+          update(true);
+        }
+        if (apply.hidden) depart.focus({ preventScroll: true });
+      };
+    }
     const lead =
       difference > 0
         ? hourLabel(best.time) +
@@ -114,9 +167,7 @@ export function showForecast(air) {
   }
   depart.onchange = $("flex").onchange = update;
   observer?.disconnect();
-  observer = new ResizeObserver(() =>
-    drawAirChart($("air-curve"), hours, depart.selectedIndex, pickup.value),
-  );
+  observer = new ResizeObserver(redraw);
   observer.observe($("air-curve"));
   update();
 }

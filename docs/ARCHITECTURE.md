@@ -32,7 +32,8 @@ A model can choose a less relevant eligible action. “Suggest another change”
 | --- | --- |
 | `dist/model.js`, `dist/air.js`, `dist/state.js` | Reviewed household rules, data validation, time arithmetic, persistence and journal calculations |
 | `dist/answers.js`, `dist/assistant.js` | On-device factual questions, bounded inference and follow-up interaction |
-| `dist/app.js`, `dist/forecast.js`, `dist/ui.js`, `dist/mist.js` | Browser orchestration, time controls, accessible HTML and decorative illustration |
+| `dist/app.js`, `dist/forecast.js`, `dist/air-chart.js`, `dist/ui.js` | Browser orchestration, departure comparison, chart and accessible controls |
+| `dist/city-view.js`, `dist/mist.js`, `dist/workspace.js` | Responsive city artwork, expanded hourly explorer, masked haze, navigation and assistant line drawing |
 | `api/air.js`, `api/plan.js`, `api/prioritize.py` | Cached air feed, validated provider selection, hosted model |
 | `lib/http.js`, `lib/ollama.js`, `server.js` | Shared HTTP rules, small-model prompt and loopback development server |
 
@@ -40,7 +41,7 @@ The maintained browser sources live directly in `dist/`. There is no transpilati
 
 ## Where resources go
 
-The browser loads a first-party static shell and a generated woodcut city illustration. Household card artwork uses lazy loading. It fetches the city estimate on entry or request. Typing into the question field sends zero requests. The server caches only public air data. If the server’s shared IP cannot reach the public feed, the browser can request the same fixed provider using city-centre coordinates. Successful and failed AI responses use `no-store`.
+The browser loads a first-party static shell and the selected city’s portrait or panoramic WebP. City switches decode the new image before fading it in. The native modal reuses the same scene and the same hourly series as the main planner. Canvas haze pauses out of view, in a hidden tab or on request. Household card artwork uses lazy loading. It fetches the city estimate on entry or request. Typing into the question field sends zero requests. The server caches only public air data. If the server’s shared IP cannot reach the public feed, the browser can request the same fixed provider using city-centre coordinates. Successful and failed AI responses use `no-store`.
 
 The Python function fetches approximately 97 MB of public weights and tokenizer data on its first inference per fresh cache. Each artifact has a pinned revision and SHA-256 digest. Subsequent requests in a warm process reuse the encoder, decoder and tokenizer. One model request at a time per instance, single-threaded ONNX sessions, batched encoder inputs and a bounded decoder limit CPU and memory. Concurrent calls to a busy instance get HTTP 429. Cold-start time and hosting egress remain deployment costs. Weights and installed dependencies are excluded from Git and source archives.
 

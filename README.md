@@ -4,11 +4,13 @@
 
 **PromptWars Virtual · Main Challenge 06 · Urban Air Quality Assistant**
 
-[Watch the narrated local walkthrough](media/Hawa-demo.mp4) · [Open the eight-slide pitch](media/Hawa-PromptWars.pdf) · [Read the verification report](docs/VERIFICATION.md)
+[Watch the 12-second city view](media/Hawa-city-view.mp4) · [Read the verification report](docs/VERIFICATION.md)
 
-![Hawa’s illustrative Delhi air brief with US AQI 218 and the household plan below it](docs/assets/brief.webp)
+![Hawa’s air overview shows Delhi’s illustrative reading, an hourly forecast and a household assistant](docs/assets/air-overview.webp)
 
-This local edition includes an illustrated city with interactive fog, a movable market errand, a fixed pickup, Google ADK planning, multilingual voice controls and seven-day community links. The public prototype was published earlier. The recording and source in this package show the local release. [Public prototype](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
+Delhi, Mumbai, Bengaluru, Lucknow and Kolkata each have wide and portrait city artwork. Open **City view** to move through the haze, compare the forecast by hour and set a departure around school pickup. **Pause scene** remembers a device preference. **Lift the mist** clears the animated layer. The artwork is an artist’s impression. The air reading has its own source and timestamp.
+
+The [narrated walkthrough](media/Hawa-demo.mp4) and [eight-slide pitch](media/Hawa-PromptWars.pdf) document the earlier illustrated edition. The public deployment and public source also precede this local redesign. [Public prototype](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
 
 ## Try the local release
 
@@ -19,7 +21,7 @@ npm ci
 npm start
 ```
 
-Open [the local planner](http://127.0.0.1:4173/) for a city model estimate or [the repeatable winter example](http://127.0.0.1:4173/?demo=1). The Node server binds to loopback. Set `PORT` to use a different port. The local SQLite database is created automatically on the first shared brief. The browser loads native ES modules and first-party art.
+Open [the local planner](http://127.0.0.1:4173/) for a city model estimate or [the repeatable winter example](http://127.0.0.1:4173/?demo=1). The [expanded city view](http://127.0.0.1:4173/?demo=1&view=city) opens directly in the winter example. The Node server binds to loopback. Set `PORT` to use a different port. The local SQLite database is created automatically on the first shared brief. The browser loads native ES modules and first-party art.
 
 ### Enable real local AI
 

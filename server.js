@@ -19,6 +19,7 @@ const handlers = {
 };
 const mime = {
   webp: "image/webp",
+  woff2: "font/woff2",
   html: "text/html",
   css: "text/css",
   js: "text/javascript",
@@ -57,7 +58,7 @@ export function server() {
       if (!["GET", "HEAD"].includes(req.method))
         return json(res, 405, { error: "Use GET or HEAD" });
       const file = path === "/" ? "index.html" : path.slice(1);
-      if (!/^[a-z][a-z0-9-]*\.(html|js|css|svg|webp)$/.test(file))
+      if (!/^[a-z][a-z0-9-]*\.(html|js|css|svg|webp|woff2)$/.test(file))
         return json(res, 404, { error: "Page missing" });
       let data;
       try {
@@ -68,7 +69,7 @@ export function server() {
       res.setHeader(
         "Content-Type",
         mime[file.split(".").pop()] +
-          (file.endsWith(".webp") ? "" : "; charset=utf-8"),
+          (/\.(webp|woff2)$/.test(file) ? "" : "; charset=utf-8"),
       );
       res.end(req.method === "HEAD" ? undefined : data);
     } catch {

@@ -89,6 +89,11 @@ export function parseConstraints(question) {
   return result;
 }
 export const minuteOfDay = (t) => Math.floor((t + 19800) / 60) % 1440;
+export function matchesPickup(time, pickup) {
+  if (!pickup) return false;
+  const [hour, minute] = pickup.split(":").map(Number);
+  return minuteOfDay(time) === hour * 60 + minute;
+}
 export const clockValue = (m) =>
   [Math.floor(m / 60), m % 60].map((x) => String(x).padStart(2, "0")).join(":");
 export function compareConstrained(air, bounds) {

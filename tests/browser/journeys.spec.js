@@ -205,6 +205,15 @@ for (const width of [320, 390, 1280]) {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         ).toBe(true);
+        await page
+          .locator("dialog[open]")
+          .evaluateAll((dialogs) =>
+            Promise.all(
+              dialogs.flatMap((el) =>
+                el.getAnimations().map((a) => a.finished),
+              ),
+            ),
+          );
         const report = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
           .analyze();

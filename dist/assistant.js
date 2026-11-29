@@ -46,6 +46,7 @@ export function openAssistant({
   isDone,
   timing,
   prefill = "",
+  submitOnOpen = false,
   impact,
 }) {
   dialog(
@@ -239,4 +240,5 @@ export function openAssistant({
     lastQuestion = q;
     ask(q);
   };
+  if (submitOnOpen && prefill.trim()) $("question").requestSubmit();
 }

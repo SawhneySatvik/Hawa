@@ -24,6 +24,8 @@ import { openAssistant } from "./assistant.js";
 import { openVoice } from "./voice.js";
 import { attachShareLink, showSharedBrief } from "./community.js";
 import { showForecast } from "./forecast.js";
+import "./workspace.js";
+import { showCityScene, leaveCityView } from "./city-view.js";
 
 let { city, profile } = loadSettings();
 let log = loadLog(read("log", {}));
@@ -34,7 +36,6 @@ let usingExample = new URLSearchParams(location.search).get("demo") === "1";
 let day = dayInIndia();
 const getCards = () => actions(profile, air.aq);
 const key = (id) => logKey(dayInIndia(), city, id);
-const icons = ["⇄", "☼", "⌂"];
 
 function renderPlan() {
   $("summary").textContent = [
@@ -46,16 +47,20 @@ function renderPlan() {
     ...getCards().map((card) => {
       const article = element("article", undefined, "card");
       const top = element("div", undefined, "cardtop");
-      const icon = element("span", icons[card.group], "token");
-      icon.setAttribute("aria-hidden", "true");
-      top.append(icon, element("span", categories[card.group], "tag"));
+      top.append(element("span", categories[card.group], "tag"));
       const body = element("div", undefined, "body");
+      const why = element("details");
+      why.append(
+        element("summary", "Why it matters"),
+        element("p", card.impact),
+      );
       body.append(
         element("h3", card.title),
         element("p", card.instruction),
-        element("p", "Impact · " + card.impact, "why"),
+        why,
       );
       const done = Boolean(log[key(card.id)]);
+      article.dataset.done = String(done);
       const button = element(
         "button",
         done ? "✓  Done today" : "＋  Mark as done",
@@ -92,6 +97,8 @@ function renderPlan() {
       return article;
     }),
   );
+  $("routine-count").textContent =
+    getCards().filter((c) => Boolean(log[key(c.id)])).length + " of 3 done";
   const { counts, minutes, trips } = totals(log, dayInIndia(), city);
   $("ledger").replaceChildren(
     ...["travel changes", "activity changes", "indoor changes"].map(
@@ -117,9 +124,23 @@ function saveLog() {
 function renderAir() {
   $("source").textContent =
     air.mode === "sample" ? "ILLUSTRATIVE WINTER DAY" : "CITY MODEL ESTIMATE";
-  $("city-title").textContent = city + ".";
+  $("city-title").textContent = city;
   $("aq").textContent = air.aq;
   $("level").textContent = level(air.aq);
+  document
+    .querySelector(".cover")
+    .style.setProperty(
+      "--hazard",
+      air.aq <= 50
+        ? "#b7e9c3"
+        : air.aq <= 100
+          ? "#f5df96"
+          : air.aq <= 150
+            ? "#ffc290"
+            : air.aq <= 200
+              ? "#ffc0ac"
+              : "#f7bfde",
+    );
   $("advice").textContent =
     air.aq > 150
       ? "Keep strenuous activity in a cleaner indoor space. Group essential trips together."
@@ -131,6 +152,7 @@ function renderAir() {
   $("sample").hidden = air.mode === "sample";
   renderPlan();
   showForecast(air);
+  showCityScene(city, air);
 }
 async function refresh() {
   request?.abort();
@@ -214,12 +236,13 @@ $("house").onclick = () => {
     notice("Household plan updated.");
   };
 };
-function askHousehold(prefill = "") {
+function askHousehold(prefill = "", submitOnOpen = false) {
   openAssistant({
     city,
     profile,
     air,
     prefill,
+    submitOnOpen,
     cards: getCards(),
     timing: $("window-result").textContent,
     impact: () => totals(log, dayInIndia(), city),
@@ -230,8 +253,14 @@ function askHousehold(prefill = "") {
     },
   });
 }
-$("ask").onclick = () => askHousehold();
-$("talk").onclick = () => openVoice(city, air.mode, askHousehold);
+$("quick-ask").onsubmit = (e) => {
+  e.preventDefault();
+  const question = $("quick-query").value.trim();
+  askHousehold(question, Boolean(question));
+};
+$("talk").onclick = $("hero-talk").onclick = () =>
+  leaveCityView(() => openVoice(city, air.mode, askHousehold));
+$("nav-ask").onclick = () => askHousehold();
 $("details").onclick = () => {
   const dayAtOpen = dayInIndia();
   dialog(
@@ -341,3 +370,5 @@ if (!usingExample) refresh();
 
 const sharedId = new URLSearchParams(location.search).get("brief");
 if (sharedId) showSharedBrief(sharedId);
+else if (new URLSearchParams(location.search).get("view") === "city")
+  $("expand-scene").click();

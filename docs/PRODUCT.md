@@ -28,7 +28,7 @@ The household planner won out over a street map because regional model cells can
 | Ask a practical question | A real language model selects an eligible routine. A declined card is excluded on the next turn. Each response names its mode. Data and impact questions use the displayed data directly. |
 | Explain the choice | Each card explains the underlying mechanism. The journal can count a cancelled motor trip and outdoor minutes moved only after explicit household confirmation. |
 | Coordinate a community | A school, neighbours and a residents’ group receive different suggested group actions. The share text preserves city, scale and provenance and omits personal inputs and private counts. |
-| Use it on a small screen | Cards stack, a text table accompanies the hourly visual and every essential interaction can be operated by keyboard. |
+| Use it on a small screen | Bottom navigation reaches the planner, assistant, routines and journal. A text table accompanies the hourly visual and keyboard controls reach the same hours. |
 
 ## Product assumptions and limits
 
@@ -43,7 +43,8 @@ The household planner won out over a street map because regional model cells can
 
 | Journey | Acceptance |
 | --- | --- |
-| Explore the landing illustration | A cursor clears small patches of fog. A keyboard button toggles the veil. Reduced-motion mode keeps the city still. The reading and its source remain separate text. |
+| Explore the city | Five cities have individual panoramas and phone portraits. Pointer or touch movement parts drifting haze. Pause and clear are keyboard accessible. Reduced motion keeps the scene still. |
+| Plan from the expanded city view | Scrubbing an hour reveals its forecast US AQI, category and IST time. Applying returns to the planner with the chosen time. A fixed school pickup blocks conflicting selections. |
 | Compare a flexible errand | The range, forecast highlight and accessible departure select stay in sync. Pickup can be edited or cleared. A conflicting departure is flagged. |
 | Speak and confirm | Starting audio is explicit. A transcript can be edited before it enters the planner. The no-key experience offers typing and browser dictation where available. |
 | Use the time agent | “I cannot leave before 4 pm” returns 4 pm in the Delhi example and retains the fixed pickup. An ambiguous clock or an arrival deadline prompts for clarification. |

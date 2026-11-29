@@ -42,7 +42,7 @@ const packed = checkout
     }).length
   : null;
 const shell = paths.filter(
-  (p) => p.startsWith("dist/") && !p.endsWith(".webp"),
+  (p) => p.startsWith("dist/") && !/\.(webp|woff2)$/.test(p),
 );
 const artBytes = paths
   .filter((p) => p.startsWith("dist/") && p.endsWith(".webp"))
@@ -59,7 +59,8 @@ console.log(
       packedHistoryBytes: packed,
       gzippedFirstPartyCodeBytes: transfer,
       totalArtworkBytes: artBytes,
-      coverArtworkBytes: statSync("dist/neighbourhood.webp").size,
+      fontBytes: statSync("dist/dm-sans.woff2").size,
+      coverArtworkBytes: statSync("dist/winter-rooftops.webp").size,
     },
     null,
     2,
@@ -69,6 +70,7 @@ if (
   Math.max(sourceBytes, packed) >= 10_000_000 ||
   transfer > 55_000 ||
   artBytes > 585000 ||
-  statSync("dist/neighbourhood.webp").size > 310_000
+  statSync("dist/dm-sans.woff2").size > 48000 ||
+  statSync("dist/winter-rooftops.webp").size > 310_000
 )
   process.exitCode = 1;
