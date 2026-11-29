@@ -1,0 +1,367 @@
+[
+  {
+    "question": "I cannot leave before 8 am.",
+    "expected": {
+      "earliest": 480
+    }
+  },
+  {
+    "question": "I cannot leave before 10:30 am.",
+    "expected": {
+      "earliest": 630
+    }
+  },
+  {
+    "question": "I cannot leave before 1 pm.",
+    "expected": {
+      "earliest": 780
+    }
+  },
+  {
+    "question": "I cannot leave before 3:15 pm.",
+    "expected": {
+      "earliest": 915
+    }
+  },
+  {
+    "question": "I cannot leave before 6 pm.",
+    "expected": {
+      "earliest": 1080
+    }
+  },
+  {
+    "question": "I can leave from 8 am.",
+    "expected": {
+      "earliest": 480
+    }
+  },
+  {
+    "question": "I can leave from 10:30 am.",
+    "expected": {
+      "earliest": 630
+    }
+  },
+  {
+    "question": "I can leave from 1 pm.",
+    "expected": {
+      "earliest": 780
+    }
+  },
+  {
+    "question": "I can leave from 3:15 pm.",
+    "expected": {
+      "earliest": 915
+    }
+  },
+  {
+    "question": "I can leave from 6 pm.",
+    "expected": {
+      "earliest": 1080
+    }
+  },
+  {
+    "question": "Groceries after 8 am, please.",
+    "expected": {
+      "earliest": 480
+    }
+  },
+  {
+    "question": "Groceries after 10:30 am, please.",
+    "expected": {
+      "earliest": 630
+    }
+  },
+  {
+    "question": "Groceries after 1 pm, please.",
+    "expected": {
+      "earliest": 780
+    }
+  },
+  {
+    "question": "Groceries after 3:15 pm, please.",
+    "expected": {
+      "earliest": 915
+    }
+  },
+  {
+    "question": "Groceries after 6 pm, please.",
+    "expected": {
+      "earliest": 1080
+    }
+  },
+  {
+    "question": "No earlier than 8 am for the market.",
+    "expected": {
+      "earliest": 480
+    }
+  },
+  {
+    "question": "No earlier than 10:30 am for the market.",
+    "expected": {
+      "earliest": 630
+    }
+  },
+  {
+    "question": "No earlier than 1 pm for the market.",
+    "expected": {
+      "earliest": 780
+    }
+  },
+  {
+    "question": "No earlier than 3:15 pm for the market.",
+    "expected": {
+      "earliest": 915
+    }
+  },
+  {
+    "question": "No earlier than 6 pm for the market.",
+    "expected": {
+      "earliest": 1080
+    }
+  },
+  {
+    "question": "Can I leave at or after 8 am?",
+    "expected": {
+      "earliest": 480
+    }
+  },
+  {
+    "question": "Can I leave at or after 10:30 am?",
+    "expected": {
+      "earliest": 630
+    }
+  },
+  {
+    "question": "Can I leave at or after 1 pm?",
+    "expected": {
+      "earliest": 780
+    }
+  },
+  {
+    "question": "Can I leave at or after 3:15 pm?",
+    "expected": {
+      "earliest": 915
+    }
+  },
+  {
+    "question": "Can I leave at or after 6 pm?",
+    "expected": {
+      "earliest": 1080
+    }
+  },
+  {
+    "question": "I need to finish by 8 am.",
+    "expected": {
+      "latest": 480
+    }
+  },
+  {
+    "question": "I need to finish by 10:30 am.",
+    "expected": {
+      "latest": 630
+    }
+  },
+  {
+    "question": "I need to finish by 1 pm.",
+    "expected": {
+      "latest": 780
+    }
+  },
+  {
+    "question": "I need to finish by 3:15 pm.",
+    "expected": {
+      "latest": 915
+    }
+  },
+  {
+    "question": "I need to finish by 6 pm.",
+    "expected": {
+      "latest": 1080
+    }
+  },
+  {
+    "question": "I can go until 8 am.",
+    "expected": {
+      "latest": 480
+    }
+  },
+  {
+    "question": "I can go until 10:30 am.",
+    "expected": {
+      "latest": 630
+    }
+  },
+  {
+    "question": "I can go until 1 pm.",
+    "expected": {
+      "latest": 780
+    }
+  },
+  {
+    "question": "I can go until 3:15 pm.",
+    "expected": {
+      "latest": 915
+    }
+  },
+  {
+    "question": "I can go until 6 pm.",
+    "expected": {
+      "latest": 1080
+    }
+  },
+  {
+    "question": "The latest departure is 8 am.",
+    "expected": {
+      "latest": 480
+    }
+  },
+  {
+    "question": "The latest departure is 10:30 am.",
+    "expected": {
+      "latest": 630
+    }
+  },
+  {
+    "question": "The latest departure is 1 pm.",
+    "expected": {
+      "latest": 780
+    }
+  },
+  {
+    "question": "The latest departure is 3:15 pm.",
+    "expected": {
+      "latest": 915
+    }
+  },
+  {
+    "question": "The latest departure is 6 pm.",
+    "expected": {
+      "latest": 1080
+    }
+  },
+  {
+    "question": "Pickup is fixed at 8 am.",
+    "expected": {
+      "pickup": 480
+    }
+  },
+  {
+    "question": "Pickup is fixed at 10:30 am.",
+    "expected": {
+      "pickup": 630
+    }
+  },
+  {
+    "question": "Pickup is fixed at 1 pm.",
+    "expected": {
+      "pickup": 780
+    }
+  },
+  {
+    "question": "Pickup is fixed at 3:15 pm.",
+    "expected": {
+      "pickup": 915
+    }
+  },
+  {
+    "question": "Pickup is fixed at 6 pm.",
+    "expected": {
+      "pickup": 1080
+    }
+  },
+  {
+    "question": "School pickup at 8 am is fixed.",
+    "expected": {
+      "pickup": 480
+    }
+  },
+  {
+    "question": "School pickup at 10:30 am is fixed.",
+    "expected": {
+      "pickup": 630
+    }
+  },
+  {
+    "question": "School pickup at 1 pm is fixed.",
+    "expected": {
+      "pickup": 780
+    }
+  },
+  {
+    "question": "School pickup at 3:15 pm is fixed.",
+    "expected": {
+      "pickup": 915
+    }
+  },
+  {
+    "question": "School pickup at 6 pm is fixed.",
+    "expected": {
+      "pickup": 1080
+    }
+  },
+  {
+    "question": "I will collect my child at 8 am.",
+    "expected": {
+      "pickup": 480
+    }
+  },
+  {
+    "question": "I will collect my child at 10:30 am.",
+    "expected": {
+      "pickup": 630
+    }
+  },
+  {
+    "question": "I will collect my child at 1 pm.",
+    "expected": {
+      "pickup": 780
+    }
+  },
+  {
+    "question": "I will collect my child at 3:15 pm.",
+    "expected": {
+      "pickup": 915
+    }
+  },
+  {
+    "question": "I will collect my child at 6 pm.",
+    "expected": {
+      "pickup": 1080
+    }
+  },
+  {
+    "question": "Can I go between 8 am and 7 pm?",
+    "expected": {
+      "earliest": 480,
+      "latest": 1140
+    }
+  },
+  {
+    "question": "Can I go between 10:30 am and 7 pm?",
+    "expected": {
+      "earliest": 630,
+      "latest": 1140
+    }
+  },
+  {
+    "question": "Can I go between 1 pm and 7 pm?",
+    "expected": {
+      "earliest": 780,
+      "latest": 1140
+    }
+  },
+  {
+    "question": "Can I go between 3:15 pm and 7 pm?",
+    "expected": {
+      "earliest": 915,
+      "latest": 1140
+    }
+  },
+  {
+    "question": "Can I go between 6 pm and 7 pm?",
+    "expected": {
+      "earliest": 1080,
+      "latest": 1140
+    }
+  }
+]
