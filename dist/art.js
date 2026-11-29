@@ -2,8 +2,9 @@
 function drawCity() {
   const canvas = document.getElementById("scene"),
     ctx = canvas.getContext("2d");
+  if (!ctx) return;
   const box = canvas.getBoundingClientRect(),
-    scale = devicePixelRatio || 1;
+    scale = Math.min(devicePixelRatio || 1, 2);
   canvas.width = box.width * scale;
   canvas.height = box.height * scale;
   ctx.scale((scale * box.height) / 300, (scale * box.height) / 300);
@@ -91,7 +92,7 @@ function drawCity() {
     circle(x, y, 12 + random() * 8, "#48624c");
     rect(x - 6, y, 16, 60, "#48624c");
   }
-  for (let i = 0; i < 11000; i++) {
+  for (let i = 0; i < 2800; i++) {
     ctx.fillStyle =
       random() > 0.5 ? "rgba(74,50,24,.065)" : "rgba(255,250,200,.12)";
     ctx.fillRect(random() * w, random() * 300, 1, 1);

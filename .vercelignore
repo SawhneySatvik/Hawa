@@ -1,3 +1,14 @@
-__pycache__
-*.pyc
+.git
 .openai
+.qa
+.venv
+node_modules
+**/__pycache__/
+*.pyc
+.env*
+.github
+docs
+tests
+scripts
+media
+playwright.config.js
