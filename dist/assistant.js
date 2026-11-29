@@ -149,6 +149,9 @@ export function openAssistant({
         result.append(another);
       }
       out.append(result);
+      const heading = result.querySelector("h3");
+      heading.tabIndex = -1;
+      if (document.activeElement !== $("query")) heading.focus();
     } catch {
       if (cancel.signal.aborted) return;
       status.textContent = "AI unavailable · Household plan";

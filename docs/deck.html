@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hawa | PromptWars submission deck</title>
+<style>
+@page { size: 1200px 675px; margin:0; }
+*{box-sizing:border-box}body{margin:0;background:#d4d8ca;color:#193c32;font:21px/1.42 "Helvetica Neue",Arial,sans-serif}
+.slide{position:relative;width:1200px;height:675px;background:#faf9f3;overflow:hidden;margin:24px auto;padding:52px 64px 64px;break-after:page}
+.slide:last-child{break-after:auto}h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;line-height:1.02}
+h1{font-size:135px}h2{font-size:62px;max-width:1030px;margin:14px 0 26px}h3{font-size:36px;margin-bottom:12px}
+.k{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#47614f}
+.k:before{content:"";display:inline-block;width:30px;height:3px;margin-right:10px;background:#ad512f;vertical-align:middle}
+.foot{position:absolute;bottom:22px;left:64px;right:64px;border-top:1px solid #c4ccbd;padding-top:10px;display:flex;justify-content:space-between;font-size:14px;color:#4e6558}
+a{color:inherit;text-underline-offset:3px}.quiet{color:#486351;font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.hero-title{position:absolute;top:85px;left:64px;width:650px}.hero-title h1{margin:4px 0 18px}.hero-title p{font:42px/1.12 Georgia;max-width:660px}
+.cover{background:#f4e3c7}.panorama{position:absolute;left:64px;right:64px;bottom:65px;height:204px;object-fit:cover;width:1072px;object-position:center 49%;border-radius:13px}
+.rows{border-top:1px solid #bac7b7}.row{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:24px;border-bottom:1px solid #c4ccbd;padding:18px 0}
+.row b{font:30px Georgia}.row p{max-width:800px}
+.panel{background:#e6eddf;border:1px solid #c4cdbb;border-radius:14px;padding:24px}
+.shot{display:block;max-width:100%;border:1px solid #c6ccbe;border-radius:12px}
+.wide{width:100%;max-height:235px;object-fit:contain;background:#eff2e9}
+.readout{display:flex;gap:18px;align-items:baseline}.readout .big{font-size:62px}
+.feature{display:grid;grid-template-columns:1.03fr .97fr;gap:45px;align-items:center}
+.feature img{max-height:375px;margin:auto;max-width:100%}
+.thing{margin-top:19px}.thing b{display:block;margin-bottom:3px}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.matrix article{background:#eef1e7;border:1px solid #ced5c6;padding:21px;border-radius:10px;min-height:155px}
+.matrix h3{font-size:27px}.matrix p{font-size:18px}
+.dark{background:#193c32;color:#faf9f3}.dark .k,.dark .foot,.dark .quiet{color:#dce7d9}
+.dark .k:before{background:#e4a776}.dark .foot{border-color:#809482}.dark code{color:#e6c398;white-space:normal;font-size:26px}
+@media print{body{background:transparent}.slide{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<section class="slide cover"><div class="hero-title"><div class="k">PromptWars Virtual · Urban Air Quality Assistant</div><h1>Hawa.</h1><p>A winter-smog planner for families and neighbourhoods.</p></div>
+<img class="panorama" src="assets/panorama.webp" alt="Illustrated Delhi skyline from Hawa’s winter scenario">
+<div class="foot"><span>Google for Developers × Hack2skill</span><span>Challenge 06 · Local release</span></div></section>
+<section class="slide"><div class="k">The household decision</div><h2>The school run is fixed.<br>The evening errand can move.</h2>
+<div class="rows"><div class="row"><b>Know the city</b><p>CPCB’s SAMEER gives residents ambient readings and a way to report pollution. Hawa links to official Indian observations.</p></div>
+<div class="row"><b>Choose an hour</b><p>IQAir shows forecasts by time. Hawa compares only the hours when this household can leave.</p></div>
+<div class="row"><b>Change a routine</b><p>A parent can combine a drive, move a game indoors or remove a source of smoke. Each choice explains what it changes.</p></div></div>
+<div class="foot"><span>Product research</span><span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1989207">CPCB / PIB</a> · <a href="https://www.iqair.com/support/knowledge-base/how-can-i-access-air-quality-forecasts-through-the-airvisual-app-and-website">IQAir forecast guide</a></span></div></section>
+<section class="slide"><div class="k">City and household context</div><h2>Read the air. Keep the source visible.</h2>
+<div class="feature"><div><img class="shot" src="assets/live-reading.webp" alt="Dated Delhi city model estimate from CAMS through Open-Meteo"><p class="quiet thing">A real city refresh captured during the local demo.</p></div>
+<div><h3>Five Indian cities</h3><p>See US AQI, PM₂.₅, category and model time. A labelled example lets a family practise a severe winter day.</p><p class="thing">Travel mode, household type, fuel and indoor smoke or dust change the actions the family sees.</p></div></div>
+<div class="foot"><span>Outdoor city-centre estimates · India Standard Time</span><span><a href="https://open-meteo.com/en/docs/air-quality-api">CAMS via Open-Meteo</a> · <a href="https://www.airnow.gov/aqi/aqi-basics/">US AQI scale</a></span></div></section>
+<section class="slide"><div class="k">Practical timing</div><h2>What if the errand can wait?</h2><img class="shot wide" src="assets/timing.webp" alt="Flexible trip comparison in the illustrative Delhi winter scenario">
+<div class="grid thing"><p><b>Fixed departure</b><br>The selected hour stays put. Hawa gives its category and a reminder to recheck conditions.</p><p><b>Flexible departure</b><br>In the example, a six-hour window changes the estimate from 218 to 180. Both readings still call for care.</p></div>
+<div class="foot"><span>Illustrative Delhi data shown</span><span>The difference is in US AQI points.</span></div></section>
+<section class="slide"><div class="k">Generative AI</div><h2>“Can I fit in groceries?”</h2><div class="feature">
+<div><h3>Start with an eligible action</h3><p>The local model generates a category under a small grammar. Travel maps to combining errands for a driver and a different action for a transit rider.</p><p class="thing">On Vercel, Google FLAN-T5 ranks eligible topics and generates an optional phrase that must appear in the question. A follow-up can exclude the first suggestion.</p></div><img class="shot" src="assets/answer-detail.webp" alt="Real Ollama result recommending that the parent combine two errands"></div>
+<div class="foot"><span>Real on-device response shown</span><span><a href="https://huggingface.co/google/flan-t5-small">Google FLAN-T5 Small</a></span></div></section>
+<section class="slide"><div class="k">Household and community impact</div><h2>Count what the family can confirm.</h2><div class="feature">
+<div><div class="readout"><span class="big">1</span><b>separate motor trip cancelled</b></div><div class="readout"><span class="big">20</span><b>outdoor minutes moved indoors</b></div><p class="thing">In the recorded example, the parent explicitly enters both details. The journal keeps them on this device. A school brief carries the source and a suggested group action.</p></div>
+<img class="shot" src="assets/share.webp" alt="Community brief for a school with a source label and pickup-gate suggestion"></div>
+<div class="foot"><span>Self-reported demonstration values</span><span>Audience choices include schools, neighbours and residents’ groups.</span></div></section>
+<section class="slide"><div class="k">Evaluation evidence</div><h2>What a reviewer can reproduce</h2><div class="matrix">
+<article><h3>Code quality</h3><p>Shared household rules, isolated provider adapters and a locked formatting check.</p></article>
+<article><h3>Security</h3><p>Validated inputs, fixed upstream hosts, checked model outputs and pinned model digests.</p></article>
+<article><h3>Efficiency</h3><p>No browser runtime dependencies. Cached city estimates and warm ONNX sessions.</p></article>
+<article><h3>Testing</h3><p>14 Node checks, 3 Python checks and 11 browser journeys. Eight authored model scenarios per provider.</p></article>
+<article><h3>Accessibility</h3><p>Keyboard journeys, named dialogs and an hourly data table. Automated checks at three widths.</p></article>
+<article><h3>Alignment</h3><p>Trip timing, household actions, indoor sources, explicit impact and audience-specific sharing.</p></article></div>
+<div class="foot"><span>Evidence and reproduction commands in docs/VERIFICATION.md</span><span>29 November 2026</span></div></section>
+<section class="slide dark"><div class="k">Try the local release</div><h2 style="font-size:82px;margin-top:40px">Give Hawa one<br>real constraint.</h2><div class="grid"><div><p>Open the winter example, ask about groceries after school pickup and mark the suggested change. Compare departure times, then copy a school brief.</p></div><div><code>npm start</code><p class="thing">Open <a href="http://127.0.0.1:4173/?demo=1">127.0.0.1:4173/?demo=1</a> with Ollama running. The enclosed recording follows this journey with real model inference.</p></div></div>
+<div class="foot"><span>Hawa · PromptWars Virtual</span><span>README includes model setup and Vercel configuration.</span></div></section>
+</body></html>

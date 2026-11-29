@@ -1,53 +1,11 @@
+import { readFileSync } from "node:fs";
 import { household, actions } from "../dist/model.js";
 import { performance } from "node:perf_hooks";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:4173");
-const cases = [
-  [
-    "Fixed pickup",
-    "School pickup is fixed. Can I fit in groceries?",
-    {},
-    "combine",
-  ],
-  [
-    "Shared commute",
-    "I take the bus to work. What about my commute?",
-    { travel: "Public transit" },
-    "transit",
-  ],
-  [
-    "Evening movement",
-    "Can the children play cricket outdoors this evening?",
-    {},
-    "indoor",
-  ],
-  ["Meal source", "How can we reduce kitchen smoke at dinner?", {}, "steam"],
-  [
-    "Dust priority",
-    "How should I clean the dusty living room?",
-    { source: "Settled dust" },
-    "dust",
-  ],
-  [
-    "Walking household",
-    "I walk to catch a train. How should I do my commute?",
-    { travel: "Walking" },
-    "route",
-  ],
-  [
-    "Smoke priority",
-    "We light incense indoors. What can we change at home?",
-    { source: "Incense or candles" },
-    "incense",
-  ],
-  [
-    "Declined travel",
-    "The car trip cannot change. What about outdoor play?",
-    {},
-    "indoor",
-    ["combine"],
-  ],
-];
+const cases = JSON.parse(
+  readFileSync(new URL("../tests/fixtures/scenarios.json", import.meta.url)),
+);
 const post = async (path, data) => {
   const r = await fetch(new URL(path, base), {
     method: "POST",
@@ -59,7 +17,7 @@ const post = async (path, data) => {
   return r.json();
 };
 let matched = 0;
-for (const [scenario, question, settings, expected, exclude = []] of cases) {
+for (const { name: scenario, question, settings, expected, exclude } of cases) {
   const profile = household(settings);
   const cards = actions(profile, 218).filter((c) => !exclude.includes(c.id));
   const start = performance.now();

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Fixed pickup",
+    "question": "School pickup is fixed. Can I fit in groceries?",
+    "settings": {},
+    "expected": "combine",
+    "exclude": [],
+    "expectedGroup": 0,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Shared commute",
+    "question": "I take the bus to work. What about my commute?",
+    "settings": {
+      "travel": "Public transit"
+    },
+    "expected": "transit",
+    "exclude": [],
+    "expectedGroup": 0,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Evening movement",
+    "question": "Can the children play cricket outdoors this evening?",
+    "settings": {},
+    "expected": "indoor",
+    "exclude": [],
+    "expectedGroup": 1,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Meal source",
+    "question": "How can we reduce kitchen smoke at dinner?",
+    "settings": {},
+    "expected": "steam",
+    "exclude": [],
+    "expectedGroup": 2,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Dust priority",
+    "question": "How should I clean the dusty living room?",
+    "settings": {
+      "source": "Settled dust"
+    },
+    "expected": "dust",
+    "exclude": [],
+    "expectedGroup": 2,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Walking household",
+    "question": "I walk to catch a train. How should I do my commute?",
+    "settings": {
+      "travel": "Walking"
+    },
+    "expected": "route",
+    "exclude": [],
+    "expectedGroup": 0,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Smoke priority",
+    "question": "We light incense indoors. What can we change at home?",
+    "settings": {
+      "source": "Incense or candles"
+    },
+    "expected": "incense",
+    "exclude": [],
+    "expectedGroup": 2,
+    "eligibleGroups": [0, 1, 2]
+  },
+  {
+    "name": "Declined travel",
+    "question": "The car trip cannot change. What about outdoor play?",
+    "settings": {},
+    "expected": "indoor",
+    "exclude": ["combine"],
+    "expectedGroup": 1,
+    "eligibleGroups": [1, 2]
+  }
+]

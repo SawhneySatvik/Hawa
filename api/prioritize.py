@@ -20,7 +20,7 @@ FILES = {
 TOPICS = [
     ("driving, public transport and combining errands", "drive driving vehicle pickup groceries car errands bus train transit commute"),
     ("exercise, games and outdoor play", "exercise play sport cricket football outdoors outdoor run jog workout"),
-    ("indoor cooking, smoke and cleaning", "kitchen cook cooking fry frying dust mop sweep cleaning food dinner incense candles"),
+    ("indoor cooking, smoke and cleaning", "kitchen cook cooking fry frying dust dusty dusting mop mopping sweep sweeping clean cleaner cleaning food dinner incense candle candles"),
 ]
 # Warm processes accept a single inference at a time to bound CPU and RAM.
 CAPACITY = threading.BoundedSemaphore(1)

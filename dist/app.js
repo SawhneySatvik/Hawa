@@ -25,6 +25,7 @@ import { showForecast } from "./forecast.js";
 
 let { city, profile } = loadSettings();
 let log = loadLog(read("log", {}));
+write("log", log);
 let air = sampleAir(city);
 let request;
 let usingExample = new URLSearchParams(location.search).get("demo") === "1";
