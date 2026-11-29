@@ -11,85 +11,113 @@
     <title>Hawa — Your household air planner</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/style.css" />
-    <script defer src="/art.js"></script>
+    <link rel="stylesheet" href="/edition.css" />
+    <script type="module" src="/mist.js"></script>
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <a class="skip" href="#top">Skip to air brief</a>
     <header>
       <a href="#top" class="brand" aria-label="Hawa home"
-        ><span class="mark" aria-hidden="true">≋</span>hawa<span
+        ><span class="windmark" aria-hidden="true">≋</span>hawa<span
           class="branddot"
           >.</span
         ></a
       >
       <nav aria-label="Main navigation">
-        <a href="#routine">Daily plan</a><a href="#timing">Trip timing</a
-        ><a href="#impact">Impact</a>
+        <a href="#timing">Day planner</a><a href="#routine">Routines</a
+        ><a href="#impact">Journal</a>
       </nav>
-      <button id="house" class="outline">
-        <span aria-hidden="true">☷ &nbsp;</span>Household
-      </button>
+      <button id="house" class="outline">Household</button>
     </header>
     <main id="top" tabindex="-1">
-      <div class="mast">
-        <div>
-          <div class="kicker">
-            <span class="line"></span> HOUSEHOLD AIR JOURNAL
+      <section class="cover" aria-label="City air conditions">
+        <div class="cover-copy">
+          <div class="dateline">
+            <span class="ink-rule"></span
+            ><span id="source">CITY AIR JOURNAL</span>
           </div>
-          <h1>Your air brief<span>.</span></h1>
-        </div>
-        <label class="city"
-          ><span aria-hidden="true">⌖</span
-          ><select id="city" aria-label="City"></select
-        ></label>
-      </div>
-      <noscript
-        >Enable JavaScript to open the household planner. Official city
-        advisories are available from the Central Pollution Control
-        Board.</noscript
-      >
-      <section class="hero" aria-label="City air conditions">
-        <canvas id="scene" aria-hidden="true"></canvas>
-        <div class="reading">
-          <div class="kicker" id="source">LOADING CITY BRIEF</div>
-          <div class="metric">
-            <strong id="aq">—</strong>
-            <div>US AQI<br /><b id="level"></b></div>
-          </div>
+          <h1>A day in<br /><em id="city-title">Delhi.</em></h1>
           <p id="advice"></p>
-          <div class="data">
-            <span id="pm"></span><button id="live">Refresh air data</button>
+          <div class="cover-reading">
+            <strong id="aq">—</strong>
+            <div><span>US AQI</span><b id="level"></b></div>
+            <span id="pm"></span>
+          </div>
+          <div class="cover-actions">
+            <a href="#timing" class="primary"
+              >Plan my day <span aria-hidden="true">↓</span></a
+            ><button id="talk" class="outline">Talk to Hawa</button>
           </div>
         </div>
+        <figure class="city-print">
+          <div class="print-frame">
+            <img
+              src="/neighbourhood.webp"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              alt="An illustrated Indian neighbourhood with a metro line and rooftops in winter haze"
+            /><canvas id="mist" aria-hidden="true"></canvas>
+          </div>
+          <figcaption>
+            <span>Delhi rooftops · Move to clear the mist</span
+            ><button id="clear-mist" aria-pressed="false">Lift the mist</button>
+          </figcaption>
+        </figure>
       </section>
-      <div class="caption">
-        <span id="stamp"></span>
+      <div class="edition-tools">
+        <label class="city"
+          >City
+          <select id="city" aria-label="City"></select></label
+        ><span id="stamp"></span>
         <div class="links">
-          <button id="sample">Use winter example</button
+          <button id="live">Refresh air data</button
+          ><button id="sample">Use winter example</button
           ><a href="#sources">Sources</a>
         </div>
       </div>
       <p id="air-status" class="air-status" role="status"></p>
-      <section id="routine" aria-labelledby="routine-title">
-        <div class="sectionhead">
-          <div>
-            <div class="kicker"><span class="line"></span> DAILY ROUTINE</div>
-            <h2 id="routine-title">Your household plan</h2>
-            <p id="summary"></p>
-          </div>
-          <button id="ask" class="primary">
-            <span aria-hidden="true">✧ &nbsp;</span>Ask Hawa
-          </button>
-        </div>
-        <div id="cards"></div>
-      </section>
+      <noscript
+        >Enable JavaScript to compare hours and use the household
+        planner.</noscript
+      >
       <section id="timing" aria-labelledby="timing-title" class="timing">
         <div class="sectionhead">
           <div>
             <div class="kicker"><span class="line"></span> TRIP TIMING</div>
             <h2 id="timing-title">When could you go?</h2>
-            <p>Compare the hours you can use for an essential errand.</p>
+            <p>
+              Keep a commitment fixed. Move the market trip through your
+              forecast.
+            </p>
+          </div>
+        </div>
+        <div class="day-strip">
+          <div class="stop school-stop">
+            <span class="stop-icon" aria-hidden="true">⚑</span>
+            <div>
+              <b>School pickup</b
+              ><label
+                >Fixed time (IST) <input type="time" id="pickup" value="15:15"
+              /></label>
+            </div>
+          </div>
+          <div class="stop market-stop">
+            <span class="stop-icon" aria-hidden="true">↔</span>
+            <div>
+              <label for="errand-hour"><b>Market departure</b></label
+              ><output id="errand-label" for="errand-hour"></output>
+            </div>
+            <input
+              id="errand-hour"
+              type="range"
+              min="0"
+              max="11"
+              value="0"
+              step="1"
+              aria-label="Market departure hour"
+            />
           </div>
         </div>
         <div class="timing-grid">
@@ -111,6 +139,7 @@
           </div>
           <div class="chart">
             <p id="forecast-label" class="kicker"></p>
+            <canvas id="air-curve" height="104" aria-hidden="true"></canvas>
             <ol id="hour-chart" aria-hidden="true"></ol>
             <details id="forecast-details">
               <summary>Hourly values and source</summary>
@@ -132,6 +161,19 @@
           </div>
         </div>
       </section>
+      <section id="routine" aria-labelledby="routine-title">
+        <div class="sectionhead">
+          <div>
+            <div class="kicker"><span class="line"></span> DAILY ROUTINE</div>
+            <h2 id="routine-title">Your household plan</h2>
+            <p id="summary"></p>
+          </div>
+          <button id="ask" class="primary">
+            <span aria-hidden="true">✧ &nbsp;</span>Ask Hawa
+          </button>
+        </div>
+        <div id="cards"></div>
+      </section>
       <section id="impact" aria-labelledby="impact-title">
         <div class="sectionhead">
           <div>
@@ -142,6 +184,7 @@
           <button class="outline" id="share">Share community brief</button>
         </div>
         <div id="ledger"></div>
+        <div id="shared-inbox"></div>
         <div class="impact-note">
           <p id="amounts"></p>
           <button id="details" class="text-btn" hidden>

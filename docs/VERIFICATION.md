@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | Code quality | Prettier across maintained JS, HTML and CSS. HTTP and inference responsibilities have separate modules. | Formatting check passed. Shared action rules are used by the UI and the Node API. |
 | Security | API method, origin, JSON, size and eligible-output checks. Failure and busy paths in Python. Direct and transitive release advisories checked via PyPI, plus npm audit at install. | Negative-path tests passed. At review time the 22 pinned Python releases had no active advisories reported by PyPI. npm reported zero known vulnerabilities in the installed JS tree. |
-| Efficiency | Browser shell with no third-party runtime assets. `npm run budget` measures tracked bytes, packed Git history and gzip bytes for each static file. `/api/air` bounds the forecast and sets explicit cache headers. | First-party compressed static assets were about 20 KB. The repository budget gate requires both tracked data and packed history to remain below 10,000,000 bytes. |
-| Testing | 14 Node tests, 3 Python tests, 11 browser scenarios and two real model runs on eight authored scenarios each. | Core, browser and model checks passed. The demo uses actual Ollama output and a real city refresh. |
+| Efficiency | Browser shell with no third-party runtime assets. `npm run budget` measures tracked bytes, packed Git history and gzip bytes for each static file. `/api/air` bounds the forecast and sets explicit cache headers. | Maintained browser code totals about 34 KB gzipped. The cover illustration is 217 KB. Three additional WebP illustrations load lazily. The repository budget gate requires both tracked data and packed history to remain below 10,000,000 bytes. |
+| Testing | 21 Node tests, 3 Python tests, 17 browser journeys, 60 departure cases through the ADK runner and two real model runs on eight authored scenarios each. | Core, browser and model checks passed. The new recording uses actual local Ollama output, Google ADK tools and a persistent local community link. |
 | Accessibility | Keyboard navigation, modal focus and return, accessible table, explicit data labels, reflow and axe scans. | No violations reported in the scanned states. Details below. |
 | Problem alignment | Five cities, three household groups, three travel modes, two fuels and four indoor priorities. Essential-trip timing, three audience briefs and self-reported quantities. | A rules test covers 72 household combinations at seven AQI values. A browser journey changes settings, logs details, reloads, switches city and undoes a choice. |
 
@@ -24,6 +24,20 @@ Run the commands in the README from a fresh checkout. The ordinary test suites a
 | `tests/test_inference.py` | Python endpoint limits, schemas, exact-quote validation, concurrency rejection and capacity release after failure |
 | `tests/browser/journeys.spec.js` | User-visible flows, model fallbacks, stale city races, labelled sample sharing, copy behaviour, persistent counters, local answers, responsive widths, focus and accessibility |
 | `.github/workflows/check.yml` | Reproducible CI recipe with read-only repository permissions and revision-pinned setup actions. The release tests were executed locally. |
+
+## Planner, voice and persistence
+
+| Check | Observed result |
+| --- | --- |
+| Sixty frozen departure scenarios | `npm run eval:planner` passed 60/60. Twelve authored English formulations at five clock times check the parsed bounds, eligible-hour count, minimum and earliest tie, or a clarification when the user specifies a finish deadline. The questions were committed before the implementation. |
+| Additional time and language boundaries | Ambiguous hours, same-hour pickup, cross-midnight exclusion, a negated “until” and one equivalent departure phrase across seven language choices passed. This is limited phrase coverage, not a language fluency benchmark. |
+| SDK request | A transport fixture captured the Google Gen AI SDK request. It contained a one-use token request, the locked model, city provenance, chosen language and both transcription settings. |
+| Audio and dictation | A browser WebSocket fixture exercised PCM input, audio playback and interruption, captions, editable text and microphone release on dismissal. A browser recognition fixture supplied Bengali text to the real local time planner. No-key fallback passed. Native speech recognition accuracy and real Gemini conversation quality remain unmeasured. |
+| Redis | A real disposable Redis server recorded one upstream fetch for two reads, TTL expiry, rate limiting, and successful forecast retrieval after Redis stopped. |
+| Persistence | A file-backed SQLite database was reopened and checked. A transaction prevented a repeated acknowledgement from being counted twice. Expired links stopped resolving. A two-browser HTTP journey created, opened, acknowledged and reloaded a school link. |
+| Dependency and package checks | A compatible override for the affected ADK transitive dependency paths brought the npm advisory count to zero on the reviewed lockfile. `npm run format:check`, `git diff --check` and the Vercel local build passed. |
+
+The local model and frozen clock cases test different things. The first asks a generative model to rank eligible routines. The second exercises deterministic tools inside an actual Google ADK invocation. Neither measures a change in outdoor concentration, personal dose or health.
 
 ## Real AI evaluation
 
@@ -58,12 +72,12 @@ The eight questions are authored development and regression scenarios. The numbe
 
 ## Accessibility
 
-Chromium ran axe rules tagged WCAG 2/2.1 A and AA plus available 2.2 AA checks at 320, 390 and 1280 CSS pixels. At 390 pixels the test also opened Household, Ask Hawa and Share. The browser assertions checked for horizontal overflow. A keyboard test verified the skip link, dialog opening, Tab navigation, Escape and focus restoration. The journal test checked focus after re-rendering a marked card.
+Chromium ran axe rules tagged WCAG 2/2.1 A and AA plus available 2.2 AA checks at 320, 390 and 1280 CSS pixels. At 390 pixels the test also opened Household, Ask Hawa and Share. Voice received a separate scan at 320 pixels. The browser assertions checked for horizontal overflow. A keyboard test verified the skip link, dialog opening, Tab navigation, Escape and focus restoration. The journal test checked focus after re-rendering a marked card.
 
 The hourly visual has an equivalent table. Colour is accompanied by a written air category. Form controls have labels, source indicators are text, and AI/refresh status changes use live regions. The review did not include a human screen-reader study or a full WCAG conformance audit.
 
 ## Release evidence
 
-The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. The final local release built with `vercel build`, producing static output and the air, plan and prioritise functions. The package contains the current implementation and evidence. The externally published prototype is at Git commit `872d752` on the sole public branch `main`.
+The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. A local Vercel preview build succeeded with static assets, five Node functions and one Python function. Remote libSQL, managed Redis and authenticated Gemini Live were not exercised. The package contains the current implementation and evidence. The externally published prototype is at Git commit `872d752` on the sole public branch `main`.
 
 The recording is 1280 × 800 H.264 video with AAC narration and a selectable English subtitle track. The slide deck is an eight-page PDF with a local, editable HTML source and captured interface images. No competition form was submitted as part of this release.

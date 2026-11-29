@@ -32,9 +32,19 @@ The household planner won out over a street map because regional model cells can
 
 ## Product assumptions and limits
 
-- Five city centres cover the pilot. All times and daily counters use India Standard Time. The interface and the evaluated questions are in English.
+- Five city centres cover the pilot. All times and daily counters use India Standard Time. Written guidance is English. Seven languages can be selected for voice. Scripted time phrases are checked for all seven.
 - The 12-hour planning horizon is short enough for a daily errand. Windows permit 0, 2, 4 or 6 hours of delay. A lower estimate can still sit in an unhealthy band.
 - City data describes outdoor conditions. A household’s indoor air, a specific street and an individual’s exposure each require additional evidence. A city reading cannot diagnose symptoms.
 - Hawa records three types of behaviour. The optional quantities describe what a household reports doing. Distance, fuel, ventilation and air exchange would be needed to estimate emissions or indoor concentration changes.
 - The sample uses a fixed fictional hourly curve. It remains available after the page has loaded when a data or model service is unavailable. A first-ever visit still requires a server or local copy.
 - A household pilot could observe whether people can distinguish a sample from a city estimate, choose a feasible change and explain its effect. No adoption or health-outcome study has been conducted.
+
+## Interaction and service acceptance
+
+| Journey | Acceptance |
+| --- | --- |
+| Explore the landing illustration | A cursor clears small patches of fog. A keyboard button toggles the veil. Reduced-motion mode keeps the city still. The reading and its source remain separate text. |
+| Compare a flexible errand | The range, forecast highlight and accessible departure select stay in sync. Pickup can be edited or cleared. A conflicting departure is flagged. |
+| Speak and confirm | Starting audio is explicit. A transcript can be edited before it enters the planner. The no-key experience offers typing and browser dictation where available. |
+| Use the time agent | “I cannot leave before 4 pm” returns 4 pm in the Delhi example and retains the fixed pickup. An ambiguous clock or an arrival deadline prompts for clarification. |
+| Share a decision | A second browser can read an expiring audience brief and acknowledge it. Repeated acknowledgement from one reader counts once. |

@@ -12,3 +12,5 @@ tests
 scripts
 media
 playwright.config.js
+
+.hawa-data/

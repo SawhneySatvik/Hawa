@@ -12,7 +12,9 @@ One change came directly from testing. In the first local model run, four of eig
 
 Hawa also asks what someone actually did. Marking a travel recommendation complete is one piece of information. Confirming that the family cancelled a separate motor trip is another. Likewise, twenty minutes of play moved indoors is something a parent can report. A percentage change in the child’s inhaled dose would need measurements the app does not have.
 
-A community brief carries the city, source and an action for a school or residents’ group. The household’s journal stays on its own device. The question I would ask in a pilot is whether a parent can explain one feasible change in their own words after closing the planner.
+A family can now give Hawa an explicit departure limit in the planner. Google ADK compares the available city hours, keeps the school pickup fixed and lets the family review the proposed change. The voice interface adds editable captions and seven conversation languages. I tested its transport with a simulated session. Authenticated Gemini audio still needs a live trial.
+
+A seven-day community brief carries the city, source and an action for a school or residents’ group. The household’s journal stays on its own device. The question I would ask in a pilot is whether a parent can explain one feasible change in their own words after closing the planner.
 
 # LinkedIn draft
 

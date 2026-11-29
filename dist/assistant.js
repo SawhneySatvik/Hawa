@@ -1,3 +1,4 @@
+import { parseConstraints, clockValue, timedRequest } from "./constraints.js";
 import { answerFromBrief } from "./answers.js";
 import { $, dialog, element } from "./ui.js";
 
@@ -44,12 +45,17 @@ export function openAssistant({
   complete,
   isDone,
   timing,
+  prefill = "",
   impact,
 }) {
   dialog(
     "Ask Hawa",
-    '<p>Ask about a routine, the city reading or the timing of an essential trip.</p><form id="question"><label class="field">What are you planning around?<textarea required maxlength="280" id="query" rows="3" placeholder="School pickup is fixed. Could I fit in groceries?"></textarea></label><div id="prompts" class="chips"></div><small>Routine questions go to the AI service. Questions about the displayed reading and timing stay in this browser. Leave out personal details.</small><p><button class="primary" id="generate">Make my brief</button></p></form><div id="answer-status" role="status"></div><div id="answer"></div>',
+    '<p>Ask about a routine, the city reading or the timing of an essential trip.</p><form id="question"><label class="field">What are you planning around?<textarea required maxlength="280" id="query" rows="3" placeholder="School pickup is fixed. Could I fit in groceries?"></textarea></label><div id="prompts" class="chips"></div><small>Routine questions and explicit time constraints go to the planner. Displayed readings and journal totals stay in this browser. Leave out personal details.</small><p><button class="primary" id="generate">Make my brief</button></p></form><div id="answer-status" role="status"></div><div id="answer"></div>',
   );
+  $("query").value = prefill;
+  const pickup = $("pickup").value;
+  const parts = pickup.split(":").map(Number);
+  let previous = pickup ? { pickup: parts[0] * 60 + parts[1] } : {};
   const excluded = [];
   let lastQuestion = "";
   const cancel = new AbortController();
@@ -80,6 +86,66 @@ export function openAssistant({
       timing,
       impact: impact(),
     });
+    const hasTime =
+      timedRequest(question) &&
+      Object.keys(parseConstraints(question)).length > 0 &&
+      (!factual || factual.section === "timing");
+    if (hasTime) {
+      submit.disabled = true;
+      status.textContent = "Checking your departure limits…";
+      try {
+        const r = await fetch("/api/departure", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city, mode: air.mode, question, previous }),
+          signal: AbortSignal.any([cancel.signal, AbortSignal.timeout(14000)]),
+        });
+        if (!r.ok) throw Error();
+        const result = await r.json();
+        if (cancel.signal.aborted) return;
+        status.textContent = result.provider;
+        const box = element("section", undefined, "result");
+        box.append(
+          element(
+            "h3",
+            result.clarify ? "Confirm the time" : "Your departure brief",
+          ),
+          element("p", result.text),
+        );
+        if (result.bounds && !result.clarify) previous = result.bounds;
+        if (result.best) {
+          const apply = element("button", "Use this departure", "primary");
+          apply.onclick = () => {
+            const departure = $("departure");
+            if (
+              ![...departure.options].some(
+                (o) => Number(o.value) === result.best.time,
+              )
+            ) {
+              status.textContent =
+                "The forecast has changed. Refresh the city data first.";
+              return;
+            }
+            departure.value = String(result.best.time);
+            $("flex").value = "0";
+            if (previous.pickup != null)
+              $("pickup").value = clockValue(previous.pickup);
+            departure.dispatchEvent(new Event("change"));
+            $("dialog").close();
+            departure.focus();
+          };
+          box.append(apply);
+        }
+        out.append(box);
+      } catch {
+        if (!cancel.signal.aborted)
+          status.textContent =
+            "Could not compare those hours. Retry or use the day planner.";
+      } finally {
+        if (!cancel.signal.aborted) submit.disabled = false;
+      }
+      return;
+    }
     if (factual) {
       status.textContent = "From your household brief";
       const result = element("section", undefined, "result");

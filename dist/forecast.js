@@ -2,6 +2,8 @@ import { compareHours, dateLabel, hourLabel } from "./air.js";
 import { level } from "./model.js";
 import { $, element, setOptions } from "./ui.js";
 
+import { drawAirChart } from "./air-chart.js";
+let observer;
 export function showForecast(air) {
   const sample = air.mode === "sample";
   const label = (t) => (sample ? hourLabel(t) : dateLabel(t));
@@ -47,9 +49,34 @@ export function showForecast(air) {
         return li;
       }),
   );
+  const range = $("errand-hour"),
+    pickup = $("pickup");
+  range.max = String(Math.max(0, hours.length - 1));
+  range.disabled = !hours.length;
+  range.oninput = () => {
+    depart.selectedIndex = Number(range.value);
+    update();
+  };
+  pickup.oninput = update;
   function update() {
+    range.value = String(Math.max(0, depart.selectedIndex));
+    $("errand-label").textContent = hours[depart.selectedIndex]
+      ? hourLabel(hours[depart.selectedIndex].time) + " IST"
+      : "No hours available";
+    range.setAttribute("aria-valuetext", $("errand-label").textContent);
+    drawAirChart($("air-curve"), hours, depart.selectedIndex, pickup.value);
+    const chosen = hours[depart.selectedIndex];
+    const pinned = pickup.value.split(":").map(Number);
+    const same = (row) =>
+      pickup.value &&
+      Math.floor((row.time + 19800) / 60) % 1440 === pinned[0] * 60 + pinned[1];
+    if (chosen && same(chosen)) {
+      $("window-result").textContent =
+        "This departure coincides with school pickup. Keep pickup fixed and choose another market hour.";
+      return;
+    }
     const result = compareHours(
-      hours,
+      hours.filter((h) => !same(h)),
       Number(depart.value),
       Number($("flex").value),
     );
@@ -86,5 +113,10 @@ export function showForecast(air) {
     out.textContent = (sample ? "Example · " : "") + lead + caution;
   }
   depart.onchange = $("flex").onchange = update;
+  observer?.disconnect();
+  observer = new ResizeObserver(() =>
+    drawAirChart($("air-curve"), hours, depart.selectedIndex, pickup.value),
+  );
+  observer.observe($("air-curve"));
   update();
 }

@@ -15,6 +15,10 @@ The original Hawa prototype had five city examples, household settings, three da
 
 ## Reproduction
 
-Open the source of the actual local model prompt in `lib/ollama.js`, the hosted extraction prompt in `api/prioritize.py` and the shared scenario definitions in `tests/fixtures/scenarios.json`. To replay the question that drives the recording, select **School pickup** in Ask Hawa.
+Open the source of the actual local model prompt in `lib/ollama.js`, the hosted extraction prompt in `api/prioritize.py` and the shared scenario definitions in `tests/fixtures/scenarios.json`. The current recording exercises an explicit departure limit and an actual local dinner recommendation.
 
 The local Git history uses one branch, `main`. The public repository holds the initial prototype. Later revisions and the submission media are local per the owner’s publishing decision.
+
+## Illustrated edition
+
+The landing image and three routine illustrations are original AI-generated artwork. The interactive fog is drawn separately and does not encode measured particulate concentrations. Google ADK orchestrates the local routine model and the deterministic time comparison. Sixty time cases were committed before the planner implementation. These are twelve authored formulations at five times. SQLite stores explicit community snapshots, while Redis reuses public readings and bounds Live token requests.

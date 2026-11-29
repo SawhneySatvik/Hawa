@@ -21,6 +21,8 @@ import {
 } from "./state.js";
 import { $, dialog, element, notice, setOptions } from "./ui.js";
 import { openAssistant } from "./assistant.js";
+import { openVoice } from "./voice.js";
+import { attachShareLink, showSharedBrief } from "./community.js";
 import { showForecast } from "./forecast.js";
 
 let { city, profile } = loadSettings();
@@ -78,7 +80,15 @@ function renderPlan() {
               : " added to today’s changes."),
         );
       };
-      article.append(top, body, button);
+      const illustration = element("div", undefined, "routine-print");
+      const image = element("img");
+      image.alt = "";
+      image.loading = "lazy";
+      image.width = 450;
+      image.height = 450;
+      image.src = "/" + ["travel", "activity", "home"][card.group] + ".webp";
+      illustration.append(image);
+      article.append(illustration, top, body, button);
       return article;
     }),
   );
@@ -107,6 +117,7 @@ function saveLog() {
 function renderAir() {
   $("source").textContent =
     air.mode === "sample" ? "ILLUSTRATIVE WINTER DAY" : "CITY MODEL ESTIMATE";
+  $("city-title").textContent = city + ".";
   $("aq").textContent = air.aq;
   $("level").textContent = level(air.aq);
   $("advice").textContent =
@@ -173,7 +184,7 @@ $("city").onchange = () => {
   $("live").textContent = "Refresh air data";
   $("air-status").textContent = "";
   renderAir();
-  window.drawCity?.();
+
   if (!usingExample) refresh();
 };
 
@@ -203,11 +214,12 @@ $("house").onclick = () => {
     notice("Household plan updated.");
   };
 };
-$("ask").onclick = () =>
+function askHousehold(prefill = "") {
   openAssistant({
     city,
     profile,
     air,
+    prefill,
     cards: getCards(),
     timing: $("window-result").textContent,
     impact: () => totals(log, dayInIndia(), city),
@@ -217,7 +229,9 @@ $("ask").onclick = () =>
       saveLog();
     },
   });
-
+}
+$("ask").onclick = () => askHousehold();
+$("talk").onclick = () => openVoice(city, air.mode, askHousehold);
 $("details").onclick = () => {
   const dayAtOpen = dayInIndia();
   dialog(
@@ -272,7 +286,7 @@ $("details").onclick = () => {
 $("share").onclick = () => {
   dialog(
     "Share today’s plan",
-    '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p>',
+    '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p><hr><p>Create a seven-day link with the city reading and one group action. Anyone with the link can acknowledge it.</p><button id="create-link" class="outline">Create shared link</button><p class="saved-brief" id="link-result" role="status"></p>',
   );
   setOptions(
     $("audience"),
@@ -289,6 +303,7 @@ $("share").onclick = () => {
       $("audience").value,
     );
   };
+  attachShareLink(city, air.mode);
   $("audience").onchange = fill;
   fill();
   $("copy").onclick = async () => {
@@ -323,3 +338,6 @@ document.addEventListener("visibilitychange", () => {
 setInterval(checkDay, 60000);
 renderAir();
 if (!usingExample) refresh();
+
+const sharedId = new URLSearchParams(location.search).get("brief");
+if (sharedId) showSharedBrief(sharedId);

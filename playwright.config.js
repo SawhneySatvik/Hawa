@@ -13,7 +13,11 @@ export default defineConfig({
   },
   webServer: {
     command: "node server.js",
-    env: { PORT: String(port) },
+    env: {
+      PORT: String(port),
+      TURSO_DATABASE_URL: "file::memory:",
+      GEMINI_API_KEY: "",
+    },
     url: "http://127.0.0.1:" + port,
     reuseExistingServer: false,
   },

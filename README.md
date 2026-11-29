@@ -4,21 +4,22 @@
 
 **PromptWars Virtual · Main Challenge 06 · Urban Air Quality Assistant**
 
-[Watch the 79-second narrated demo](media/Hawa-demo.mp4) · [Open the eight-slide pitch](media/Hawa-PromptWars.pdf) · [Read the verification report](docs/VERIFICATION.md)
+[Watch the narrated local walkthrough](media/Hawa-demo.mp4) · [Open the eight-slide pitch](media/Hawa-PromptWars.pdf) · [Read the verification report](docs/VERIFICATION.md)
 
 ![Hawa’s illustrative Delhi air brief with US AQI 218 and the household plan below it](docs/assets/brief.webp)
 
-This local release includes trip timing, AI alternatives, quantified self-reports and audience-specific community briefs. The public prototype was published earlier. The recording and source in this package show the local release. [Public prototype](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
+This local edition includes an illustrated city with interactive fog, a movable market errand, a fixed pickup, Google ADK planning, multilingual voice controls and seven-day community links. The public prototype was published earlier. The recording and source in this package show the local release. [Public prototype](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
 
 ## Try the local release
 
-Use Node.js 22.12 or newer in the 22.x line. From the folder containing this README:
+Use Node.js 22.22.3 or a later 22.x release. From the folder containing this README:
 
 ```sh
+npm ci
 npm start
 ```
 
-Open [the local planner](http://127.0.0.1:4173/) for a city model estimate or [the repeatable winter example](http://127.0.0.1:4173/?demo=1). The Node server binds to loopback. Set `PORT` to use a different port. The planner uses no npm runtime packages.
+Open [the local planner](http://127.0.0.1:4173/) for a city model estimate or [the repeatable winter example](http://127.0.0.1:4173/?demo=1). The Node server binds to loopback. Set `PORT` to use a different port. The local SQLite database is created automatically on the first shared brief. The browser loads native ES modules and first-party art.
 
 ### Enable real local AI
 
@@ -28,14 +29,26 @@ Install Ollama, then run the following once to obtain the default model:
 ollama pull qwen3:0.6b
 ```
 
-Start the Ollama application or run `ollama serve` in another terminal. Keep Hawa running. Select **Ask Hawa → School pickup → Make my brief**. A successful local response displays **Local AI · Ollama**. With this household, the travel action is **Combine two errands**. `OLLAMA_MODEL` can override the model name. The reproducible evaluation uses the default model. [Ollama](https://ollama.com/)
+Start the Ollama application or run `ollama serve` in another terminal. Keep Hawa running. Select **Ask Hawa → School pickup → Make my brief**. Google ADK runs the local routine model. A successful local response displays **Local AI · Ollama**. With this household, the travel action is **Combine two errands**. `OLLAMA_MODEL` can override the model name. The reproducible evaluation uses the default model. [Ollama](https://ollama.com/)
+
+### Local services and voice
+
+Household preferences and the impact journal persist in the browser. Shared briefs persist separately in SQLite at `.hawa-data/community.db`. Each link carries the city reading and one audience action. The server uses a seven-day anonymous reader cookie to count acknowledgements once per browser. Links open from another device only when that device can reach the same Hawa server.
+
+For shared city caching and voice quotas, run Redis locally in a separate terminal:
+
+```sh
+redis-server --bind 127.0.0.1 --port 16385 --save "" --appendonly no
+```
+
+Start Hawa with `REDIS_URL=redis://127.0.0.1:16385 npm start`. Hawa still serves the forecast and planner if Redis is offline. The voice endpoint uses a process quota on loopback and requires Redis for remote issuance. For Gemini Live, place a server-side `GEMINI_API_KEY` in `.env.local` and restart. A click starts a session of up to five minutes. Without a key, the voice panel offers browser dictation where supported and editable text. Captions remain in the open dialog. Google account audio was not exercised in the verification run. [Gemini Live](https://aistudio.google.com/docs/live-api) · [Ephemeral session credentials](https://aistudio.google.com/docs/live-api/ephemeral-tokens)
 
 ### A two-minute reviewer journey
 
 1. Open the Delhi winter example. It shows US AQI 218, “Very unhealthy” and an explicit sample label.
 2. Open **Household**, keep private vehicle, and set the indoor priority to **Incense or candles**. The home card becomes **Keep one room smoke-free**.
 3. Ask “School pickup is fixed. Can I fit in groceries?” Mark the model’s suggestion as done, then request another change. The dismissed action is excluded from that follow-up.
-4. In **Trip timing**, compare a fixed 8 am departure with up to six hours of flexibility. The example moves from 218 at 8 am to 180 at 2 pm. Both hours still carry a pollution concern.
+4. Ask “I cannot leave before 4 pm.” Google ADK finds 4 pm at US AQI 184 in the example. Choose **Use this departure**. The pickup remains at 3:15 pm.
 5. Mark **Move play indoors**. Under **Add impact details**, confirm one cancelled motor trip and enter twenty minutes moved indoors. Undoing the check-off also removes its quantity.
 6. Open **Share community brief**, choose **School** and inspect the text before copying. Then **Refresh air data** to fetch a dated estimate from CAMS through Open-Meteo.
 
@@ -52,7 +65,7 @@ Start the Ollama application or run `ollama serve` in another terminal. Keep Haw
 
 ### Where generation is used
 
-**Locally**, Ollama generates one topic under an eligibility grammar. The server maps it to the appropriate household card. **On Vercel**, Google FLAN-T5 Small scores the eligible topics and generates an optional excerpt from the question. Exact-word cues supplement the model scores. The app verifies any excerpt and displays reviewed action text. **Gemini** is an optional gateway configuration. The default hosted path requires no participant API key.
+**Locally**, Google ADK runs an ephemeral routine agent. Ollama generates one topic under an eligibility grammar. The server maps it to the appropriate household card. **On Vercel**, Google FLAN-T5 Small scores the eligible topics and generates an optional excerpt from the question. Exact-word cues supplement the model scores. The app verifies any excerpt and displays reviewed action text. **Gemini Live** uses Google’s Gen AI SDK for one-use audio session credentials. The voice panel offers seven languages, two-way captions, browser dictation where supported and editable text. A separate optional Gemini gateway can rank routine cards. The default hosted path requires no participant API key.
 
 Air readings, date arithmetic, hourly comparisons and impact counts are computed in code. The assistant can suggest a different eligible change on follow-up. If inference fails, the UI identifies the ordinary household plan. [Architecture and inference design](docs/ARCHITECTURE.md)
 
@@ -61,32 +74,36 @@ Air readings, date arithmetic, hourly comparisons and impact counts are computed
 ```sh
 npm ci
 npm run format:check
+npm run eval:planner
 npm test
 npx playwright install chromium
 npm run test:browser
 npm run budget
 ```
 
-The HTTP tests use an ephemeral loopback port. `npm test` also requires Python 3.12. Playwright starts its own local app on port 4287. On Linux CI use `npx playwright install --with-deps chromium`. To use an installed Chrome browser on macOS, run `HAWA_BROWSER=chrome npm run test:browser`. The budget command measures a Git checkout’s tracked files, packed reachable history and compressed first-party front-end assets.
+The HTTP tests use an ephemeral loopback port. `npm test` also requires Python 3.12. Playwright starts its own local app on port 4287. On Linux CI use `npx playwright install --with-deps chromium`. To use an installed Chrome browser on macOS, run `HAWA_BROWSER=chrome npm run test:browser`. The budget command measures a Git checkout’s tracked files, packed reachable history and compressed first-party front-end assets. In the release ZIP it checks the unpacked files and assets. Git history is measured in a Git checkout.
 
 With the local app and Ollama running, `npm run evaluate` makes eight real requests and prints the expected and observed action for each. The same command accepts a deployment URL. Python inference can also be evaluated directly with the same scenarios. [Commands, outcomes and limits](docs/VERIFICATION.md)
 
 ## Vercel configuration
 
-Use the directory containing `vercel.json` as the project root. The checked-in `dist/` directory is the static output. The two Node functions provide air data and model orchestration. The Python 3.12 function provides FLAN inference. The runtime downloads digest-verified model files on its first use and reuses the warm sessions. A cold start requires access to the pinned Hugging Face revision.
+Use the directory containing `vercel.json` as the project root. The checked-in `dist/` directory is the static output. Five Node routes handle air data, routine ranking, departure planning, community briefs and voice tokens. The Python 3.12 function provides FLAN inference. The runtime downloads digest-verified model files on its first use and reuses the warm sessions. A cold start requires access to the pinned Hugging Face revision.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
+| `GEMINI_API_KEY` / `GEMINI_LIVE_MODEL` | Unset / `gemini-3.8-live` | Server-only Live credentials and model |
+| `REDIS_URL` | Unset | Redis or TLS Redis URL for shared caching and quotas |
+| `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | Local SQLite fallback | Durable libSQL connection for hosted shared briefs |
 | `PORT` | `4173` | Local HTTP port |
 | `OLLAMA_MODEL` | `qwen3:0.6b` | Local inference model |
 | `HAWA_USE_GEMINI` | Off | Set to `1` for a separately verified Vercel AI Gateway account using runtime credentials |
 | `AI_GATEWAY_API_KEY` | Unset | Optional server-only Gemini gateway credential |
 
-With a linked Vercel project, `vercel build` produces local Build Output. An owner choosing to publish can use `vercel deploy --prod`. The newer local release has been built for Vercel. The earlier public prototype has its own URL and revision.
+With a linked Vercel project, `vercel build` produces local Build Output. An owner choosing to publish can use `vercel deploy --prod`. The current release is distributed locally. The earlier public prototype has its own URL and revision.
 
 ## Assumptions, design and evidence
 
-Hawa uses English, Indian city centres, regional outdoor models and US AQI categories. India’s National AQI uses different thresholds. A lower hourly estimate can remain unhealthy. Household confirmations measure behaviour. Quantifying an individual exposure or a change in pollutant concentration needs other evidence. [Requirements and competitor research](docs/PRODUCT.md)
+Written guidance is in English. The voice panel offers English, Hindi, Bengali, Marathi, Tamil, Telugu and Gujarati. The city forecasts cover five Indian city centres and use US AQI categories. India’s National AQI uses different thresholds. A lower hourly estimate can remain unhealthy. Household confirmations measure behaviour. Quantifying an individual exposure or a change in pollutant concentration needs other evidence. [Requirements and competitor research](docs/PRODUCT.md)
 
 | Reviewer question | Repository evidence |
 | --- | --- |

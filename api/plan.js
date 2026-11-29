@@ -1,4 +1,4 @@
-import { localRequest, localSelection } from "../lib/ollama.js";
+import { rankRoutine } from "../lib/routine-agent.js";
 import { actions, cities, household, options } from "../dist/model.js";
 import { json, postError } from "../lib/http.js";
 
@@ -76,42 +76,43 @@ export default async function plan(req, res) {
     },
   ];
   try {
+    if (!gateway)
+      return json(res, 200, {
+        ...(await rankRoutine(brief)),
+        provider: "Local AI · Ollama · Google ADK",
+      });
     const token =
       process.env.AI_GATEWAY_API_KEY ||
       process.env.VERCEL_OIDC_TOKEN ||
       (process.env.VERCEL && req.headers["x-vercel-oidc-token"]);
     const response = await fetch(
-      gateway
-        ? "https://ai-gateway.vercel.sh/v1/chat/completions"
-        : "http://127.0.0.1:11434/api/chat",
+      "https://ai-gateway.vercel.sh/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           ...(gateway ? { Authorization: "Bearer " + token } : {}),
         },
-        body: JSON.stringify(
-          gateway
-            ? {
-                model: "google/gemini-2.5-flash-lite",
-                messages,
-                max_tokens: 160,
-                temperature: 0,
-                response_format: { type: "json_object" },
-              }
-            : localRequest(question, cards),
-        ),
+        body: JSON.stringify({
+          model: "google/gemini-2.5-flash-lite",
+          messages,
+          max_tokens: 160,
+          temperature: 0,
+          response_format: { type: "json_object" },
+        }),
         signal: AbortSignal.timeout(45000),
       },
     );
     if (!response.ok) throw Error();
     const data = await response.json();
-    const result = gateway
-      ? parseSelection(data.choices[0].message.content, cards, question)
-      : localSelection(data.message.content, cards);
+    const result = parseSelection(
+      data.choices[0].message.content,
+      cards,
+      question,
+    );
     return json(res, 200, {
       ...result,
-      provider: gateway ? "Gemini" : "Local AI · Ollama",
+      provider: "Gemini",
     });
   } catch {
     return json(res, 503, { error: "AI temporarily unavailable" });

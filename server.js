@@ -2,13 +2,23 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import air from "./api/air.js";
+import departure from "./api/departure.js";
+import community from "./api/community.js";
+import voice from "./api/voice.js";
 import plan from "./api/plan.js";
 import { json, postError } from "./lib/http.js";
 
 const config = JSON.parse(
   await readFile(new URL("./vercel.json", import.meta.url)),
 );
+const handlers = {
+  "/api/plan": plan,
+  "/api/departure": departure,
+  "/api/community": community,
+  "/api/voice": voice,
+};
 const mime = {
+  webp: "image/webp",
   html: "text/html",
   css: "text/css",
   js: "text/javascript",
@@ -21,7 +31,12 @@ export function server() {
     try {
       const path = new URL(req.url, "http://localhost").pathname;
       if (path === "/api/air") return await air(req, res);
-      if (path === "/api/plan") {
+      if (Object.hasOwn(handlers, path)) {
+        if (
+          ["/api/community", "/api/voice"].includes(path) &&
+          req.method === "GET"
+        )
+          return await handlers[path](req, res);
         const invalid = postError(req);
         if (invalid) return json(res, invalid[0], { error: invalid[1] });
         const chunks = [];
@@ -37,12 +52,12 @@ export function server() {
         } catch {
           return json(res, 400, { error: "Invalid JSON" });
         }
-        return await plan(req, res);
+        return await handlers[path](req, res);
       }
       if (!["GET", "HEAD"].includes(req.method))
         return json(res, 405, { error: "Use GET or HEAD" });
       const file = path === "/" ? "index.html" : path.slice(1);
-      if (!/^[a-z][a-z0-9-]*\.(html|js|css|svg)$/.test(file))
+      if (!/^[a-z][a-z0-9-]*\.(html|js|css|svg|webp)$/.test(file))
         return json(res, 404, { error: "Page missing" });
       let data;
       try {
@@ -52,7 +67,8 @@ export function server() {
       }
       res.setHeader(
         "Content-Type",
-        mime[file.split(".").pop()] + "; charset=utf-8",
+        mime[file.split(".").pop()] +
+          (file.endsWith(".webp") ? "" : "; charset=utf-8"),
       );
       res.end(req.method === "HEAD" ? undefined : data);
     } catch {

@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "start": "node --env-file-if-exists=.env.local server.js",
     "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests -p test_*.py",
     "test:browser": "playwright test",
     "format:check": "prettier --check dist \"api/*.js\" lib server.js \"tests/**/*.js\" \"scripts/*.mjs\" playwright.config.js package.json vercel.json",
     "budget": "node scripts/budget.mjs",
-    "evaluate": "node scripts/evaluate.mjs"
+    "evaluate": "node scripts/evaluate.mjs",
+    "eval:planner": "node scripts/eval-planner.mjs"
   },
   "engines": {
     "node": "22.x"
@@ -17,5 +18,20 @@
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "prettier": "3.10.1"
+  },
+  "dependencies": {
+    "@google/adk": "2.5.0",
+    "@google/genai": "2.32.0",
+    "@libsql/client": "0.18.0",
+    "redis": "6.4.0",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "gcp-metadata@8.1.4": {
+      "gaxios": "7.3.1"
+    },
+    "gaxios@6.7.1": {
+      "uuid": "11.1.1"
+    }
   }
 }

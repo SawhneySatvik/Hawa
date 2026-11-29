@@ -1,43 +1,31 @@
 # Demo transcript
 
-The recording follows a real local Ollama session in Delhi. It starts with a labelled example and ends with a dated city-model refresh. [Open the recording](../media/Hawa-demo.mp4)
+The narrated walkthrough uses the Delhi winter example, actual local Ollama inference through Google ADK, a SQLite community link and the no-key voice interface. [Play the recording](../media/Hawa-demo.mp4)
 
-## 0:00 · A winter morning
+## 0:00 · Delhi in winter
 
-The school run is fixed. The evening errand can move. Hawa helps a household decide what to change on a smoggy day in Delhi.
+On this example winter morning in Delhi, the city air quality index is two hundred and eighteen. The family has a school pickup and groceries to buy.
 
-## 0:08 · Household settings
+## 0:10 · A fixed commitment
 
-This family drives, cooks with gas, and wants to reduce incense smoke indoors. Their kitchen and travel choices shape the daily plan.
+School pickup stays at three fifteen. Moving the market departure changes the highlighted hour. The forecast is an outdoor city estimate.
 
-![Household settings in the recorded demo](assets/house.webp)
+## 0:18 · A real constraint
 
-## 0:17 · Ask Hawa
+The parent cannot leave before four. Hawa’s time planner checks the hours that are still possible. Four has the lowest available estimate, but the air is still unhealthy.
 
-The parent asks whether groceries can fit around school pickup. A local language model reads the question and selects a change the family can actually make.
+## 0:28 · One household change
 
-## 0:26 · One feasible change
+The family asks about dinner. A local language model, running through Google’s Agent Development Kit, selects a lower smoke cooking routine. The parent can record the change.
 
-Hawa suggests combining two errands. The parent marks it done. If that choice is impractical, the assistant can suggest another eligible action.
+## 0:39 · A shared decision
 
-![The actual local AI result](assets/answer.webp)
+The school can share one pickup gate action. A seven day link opens a dated brief. A reader can acknowledge it once, and the count survives a reload.
 
-## 0:36 · Trip timing
+## 0:48 · Talking to Hawa
 
-For an essential trip, the departure window matters. In this example, waiting up to six hours gives a lower city estimate. The air is still unhealthy.
+The voice panel offers seven languages, captions, and a question you can edit. Gemini Live needs a Google key. This local demonstration uses the typed alternative.
 
-## 0:46 · Report the impact
+## 0:59 · What the family can verify
 
-The family also moves play indoors. They confirm one cancelled motor trip and twenty minutes of play moved inside. Both figures come from the household.
-
-![The self-reported impact journal](assets/impact.webp)
-
-## 0:55 · Community brief
-
-A school coordinator can copy a brief with a pickup-gate suggestion. The shared text identifies the data source and leaves out the family's private log.
-
-## 1:05 · Switch to the city model
-
-The winter example works offline after the page loads. Refreshing now brings in dated city estimates from CAMS and Open-Meteo. Each plan keeps its source visible.
-
-![The dated city reading at the end of the demo](assets/live.webp)
+The journal counts actions the family actually confirms. Each forecast, suggestion, and community brief tells the family where its information came from.
