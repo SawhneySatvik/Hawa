@@ -4,7 +4,7 @@
 
 **PromptWars Virtual · Main Challenge 06 · Urban Air Quality Assistant**
 
-[Try the Delhi winter example](https://hawa-household-air.vercel.app/?demo=1) · [Read the LinkedIn build story](https://lnkd.in/p/gJtp57eD) · [Verification report](docs/VERIFICATION.md)
+[Try the Delhi winter example](https://hawa-household-air.vercel.app/?demo=1) · [Watch the submission film on YouTube](https://www.youtube.com/watch?v=gGUfEGDLJnY) · [Read the LinkedIn build story](https://lnkd.in/p/gJtp57eD) · [Verification report](docs/VERIFICATION.md)
 
 ![Hawa’s landing page introduces the household planner against the Delhi skyline.](docs/assets/homepage.webp)
 
