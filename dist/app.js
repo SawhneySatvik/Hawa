@@ -1,6 +1,24 @@
-import { actions, audiences, categories, cities, communityBrief, fields, household, level, options } from "./model.js";
+import {
+  actions,
+  audiences,
+  categories,
+  cities,
+  communityBrief,
+  fields,
+  household,
+  level,
+  options,
+} from "./model.js";
 import { airStamp, dayInIndia, fetchedAir, sampleAir } from "./air.js";
-import { loadLog, loadSettings, logKey, read, totals, validAmount, write } from "./state.js";
+import {
+  loadLog,
+  loadSettings,
+  logKey,
+  read,
+  totals,
+  validAmount,
+  write,
+} from "./state.js";
 import { $, dialog, element, notice, setOptions } from "./ui.js";
 import { openAssistant } from "./assistant.js";
 import { showForecast } from "./forecast.js";
@@ -12,49 +30,95 @@ let request;
 let usingExample = new URLSearchParams(location.search).get("demo") === "1";
 let day = dayInIndia();
 const getCards = () => actions(profile, air.aq);
-const key = id => logKey(dayInIndia(), city, id);
+const key = (id) => logKey(dayInIndia(), city, id);
 const icons = ["⇄", "☼", "⌂"];
 
 function renderPlan() {
-  $("summary").textContent = [profile.household, profile.travel, profile.cooking + " cooking"].join(" · ");
-  $("cards").replaceChildren(...getCards().map(card => {
-    const article = element("article", undefined, "card");
-    const top = element("div", undefined, "cardtop");
-    const icon = element("span", icons[card.group], "token");
-    icon.setAttribute("aria-hidden", "true");
-    top.append(icon, element("span", categories[card.group], "tag"));
-    const body = element("div", undefined, "body");
-    body.append(element("h3",card.title), element("p",card.instruction), element("p","Impact · " + card.impact,"why"));
-    const done = Boolean(log[key(card.id)]);
-    const button = element("button", done ? "✓  Done today" : "＋  Mark as done");
-    button.dataset.id = card.id;
-    button.setAttribute("aria-label", (done ? "Done today: " : "Mark as done: ") + card.title);
-    button.setAttribute("aria-pressed", String(done));
-    button.onclick = () => {
-      if (log[key(card.id)]) delete log[key(card.id)]; else log[key(card.id)] = {group:card.group, amount:0};
-      saveLog(); $("cards").querySelector('[data-id="' + card.id + '"]').focus();
-      notice(card.title + (done ? " removed from today’s changes." : " added to today’s changes."));
-    };
-    article.append(top, body, button);
-    return article;
-  }));
+  $("summary").textContent = [
+    profile.household,
+    profile.travel,
+    profile.cooking + " cooking",
+  ].join(" · ");
+  $("cards").replaceChildren(
+    ...getCards().map((card) => {
+      const article = element("article", undefined, "card");
+      const top = element("div", undefined, "cardtop");
+      const icon = element("span", icons[card.group], "token");
+      icon.setAttribute("aria-hidden", "true");
+      top.append(icon, element("span", categories[card.group], "tag"));
+      const body = element("div", undefined, "body");
+      body.append(
+        element("h3", card.title),
+        element("p", card.instruction),
+        element("p", "Impact · " + card.impact, "why"),
+      );
+      const done = Boolean(log[key(card.id)]);
+      const button = element(
+        "button",
+        done ? "✓  Done today" : "＋  Mark as done",
+      );
+      button.dataset.id = card.id;
+      button.setAttribute(
+        "aria-label",
+        (done ? "Done today: " : "Mark as done: ") + card.title,
+      );
+      button.setAttribute("aria-pressed", String(done));
+      button.onclick = () => {
+        if (log[key(card.id)]) delete log[key(card.id)];
+        else log[key(card.id)] = { group: card.group, amount: 0 };
+        saveLog();
+        $("cards")
+          .querySelector('[data-id="' + card.id + '"]')
+          .focus();
+        notice(
+          card.title +
+            (done
+              ? " removed from today’s changes."
+              : " added to today’s changes."),
+        );
+      };
+      article.append(top, body, button);
+      return article;
+    }),
+  );
   const { counts, minutes, trips } = totals(log, dayInIndia(), city);
-  $("ledger").replaceChildren(...["travel changes","activity changes","indoor changes"].map((label, i) => {
-    const row = element("div"); row.append(element("b", counts[i]), label); return row;
-  }));
-  $("amounts").textContent = [trips ? "1 separate motor trip cancelled" : "", minutes ? minutes + " outdoor minutes moved indoors" : ""].filter(Boolean).join(" · ");
+  $("ledger").replaceChildren(
+    ...["travel changes", "activity changes", "indoor changes"].map(
+      (label, i) => {
+        const row = element("div");
+        row.append(element("b", counts[i]), label);
+        return row;
+      },
+    ),
+  );
+  $("amounts").textContent = [
+    trips ? "1 separate motor trip cancelled" : "",
+    minutes ? minutes + " outdoor minutes moved indoors" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   $("details").hidden = !(log[key("combine")] || log[key("indoor")]);
 }
-function saveLog() { write("log",log); renderPlan(); }
+function saveLog() {
+  write("log", log);
+  renderPlan();
+}
 function renderAir() {
-  $("source").textContent = air.mode === "sample" ? "ILLUSTRATIVE WINTER DAY" : "CITY MODEL ESTIMATE";
-  $("aq").textContent = air.aq; $("level").textContent = level(air.aq);
-  $("advice").textContent = air.aq > 150 ? "Keep strenuous activity in a cleaner indoor space. Group essential trips together."
-    : air.aq > 100 ? "Plan outdoor time with care, especially for anyone sensitive to pollution." : "Check local conditions before your next outing.";
+  $("source").textContent =
+    air.mode === "sample" ? "ILLUSTRATIVE WINTER DAY" : "CITY MODEL ESTIMATE";
+  $("aq").textContent = air.aq;
+  $("level").textContent = level(air.aq);
+  $("advice").textContent =
+    air.aq > 150
+      ? "Keep strenuous activity in a cleaner indoor space. Group essential trips together."
+      : air.aq > 100
+        ? "Plan outdoor time with care, especially for anyone sensitive to pollution."
+        : "Check local conditions before your next outing.";
   $("pm").textContent = "PM₂.₅  " + air.pm + " µg/m³";
-  $("stamp").textContent = airStamp(air,city);
+  $("stamp").textContent = airStamp(air, city);
   $("sample").hidden = air.mode === "sample";
-  renderPlan(); showForecast(air);
+  renderPlan();
+  showForecast(air);
 }
 async function refresh() {
   request?.abort();
@@ -67,86 +131,193 @@ async function refresh() {
   try {
     const next = await fetchedAir(city, controller.signal);
     if (controller.signal.aborted) return;
-    air = next; renderAir();
+    air = next;
+    renderAir();
     $("air-status").textContent = "";
     notice("City model estimate updated.");
   } catch {
     if (controller.signal.aborted) return;
-    $("air-status").textContent = air.mode === "sample" ? "City data is unavailable. Showing the labelled winter example." : "Refresh unavailable. Showing the previous estimate at the time above.";
+    $("air-status").textContent =
+      air.mode === "sample"
+        ? "City data is unavailable. Showing the labelled winter example."
+        : "Refresh unavailable. Showing the previous estimate at the time above.";
   } finally {
-    if (!controller.signal.aborted) { $("live").disabled = false; $("live").textContent = "Refresh air data"; }
+    if (!controller.signal.aborted) {
+      $("live").disabled = false;
+      $("live").textContent = "Refresh air data";
+    }
   }
 }
 $("live").onclick = refresh;
 $("sample").onclick = () => {
-  request?.abort(); usingExample = true; air = sampleAir(city); renderAir();
-  $("live").disabled = false; $("live").textContent = "Refresh air data"; $("air-status").textContent = "";
+  request?.abort();
+  usingExample = true;
+  air = sampleAir(city);
+  renderAir();
+  $("live").disabled = false;
+  $("live").textContent = "Refresh air data";
+  $("air-status").textContent = "";
 };
-setOptions($("city"), Object.keys(cities).map(c => [c,c]));
+setOptions(
+  $("city"),
+  Object.keys(cities).map((c) => [c, c]),
+);
 $("city").value = city;
 $("city").onchange = () => {
-  request?.abort(); city = $("city").value; write("city",city); air = sampleAir(city);
-  $("live").disabled = false; $("live").textContent = "Refresh air data"; $("air-status").textContent = "";
-  renderAir(); window.drawCity?.(); if (!usingExample) refresh();
+  request?.abort();
+  city = $("city").value;
+  write("city", city);
+  air = sampleAir(city);
+  $("live").disabled = false;
+  $("live").textContent = "Refresh air data";
+  $("air-status").textContent = "";
+  renderAir();
+  window.drawCity?.();
+  if (!usingExample) refresh();
 };
 
 $("house").onclick = () => {
-  dialog("Household settings", '<form id="settings"><div id="fields"></div><button class="primary">Save household</button></form>');
+  dialog(
+    "Household settings",
+    '<form id="settings"><div id="fields"></div><button class="primary">Save household</button></form>',
+  );
   for (const [name, values] of Object.entries(options)) {
     const field = element("label", fields[name], "field");
-    const select = element("select"); select.name = name;
-    setOptions(select, values.map(v => [v,v])); select.value = profile[name]; field.append(select); $("fields").append(field);
+    const select = element("select");
+    select.name = name;
+    setOptions(
+      select,
+      values.map((v) => [v, v]),
+    );
+    select.value = profile[name];
+    field.append(select);
+    $("fields").append(field);
   }
-  $("settings").onsubmit = e => {
-    e.preventDefault(); profile = household(Object.fromEntries(new FormData(e.target)));
-    write("profile", profile); renderPlan(); $("dialog").close(); notice("Household plan updated.");
+  $("settings").onsubmit = (e) => {
+    e.preventDefault();
+    profile = household(Object.fromEntries(new FormData(e.target)));
+    write("profile", profile);
+    renderPlan();
+    $("dialog").close();
+    notice("Household plan updated.");
   };
 };
-$("ask").onclick = () => openAssistant({ city, profile, air, cards:getCards(), isDone:c => Boolean(log[key(c.id)]),
-  complete:c => { log[key(c.id)] ??= {group:c.group, amount:0}; saveLog(); } });
+$("ask").onclick = () =>
+  openAssistant({
+    city,
+    profile,
+    air,
+    cards: getCards(),
+    timing: $("window-result").textContent,
+    impact: () => totals(log, dayInIndia(), city),
+    isDone: (c) => Boolean(log[key(c.id)]),
+    complete: (c) => {
+      log[key(c.id)] ??= { group: c.group, amount: 0 };
+      saveLog();
+    },
+  });
 
 $("details").onclick = () => {
   const dayAtOpen = dayInIndia();
-  dialog("Add impact details", '<p>Record what actually changed today. You can leave either detail blank.</p><form id="metrics"><div id="metric-fields"></div><button class="primary">Save details</button></form>');
+  dialog(
+    "Add impact details",
+    '<p>Record what actually changed today. You can leave either detail blank.</p><form id="metrics"><div id="metric-fields"></div><button class="primary">Save details</button></form>',
+  );
   if (log[key("combine")]) {
     const label = element("label", undefined, "check-field");
-    const input = element("input"); input.type = "checkbox"; input.name = "trip"; input.checked = log[key("combine")].amount === 1;
-    label.append(input, "I cancelled one separate motor trip."); $("metric-fields").append(label);
+    const input = element("input");
+    input.type = "checkbox";
+    input.name = "trip";
+    input.checked = log[key("combine")].amount === 1;
+    label.append(input, "I cancelled one separate motor trip.");
+    $("metric-fields").append(label);
   }
   if (log[key("indoor")]) {
-    const label = element("label", "Minutes of outdoor activity moved indoors", "field");
-    const input = element("input"); input.type = "number"; input.min = 1; input.max = 240; input.name = "minutes";
-    input.placeholder = "1–240 minutes"; input.value = log[key("indoor")].amount || ""; label.append(input); $("metric-fields").append(label);
+    const label = element(
+      "label",
+      "Minutes of outdoor activity moved indoors",
+      "field",
+    );
+    const input = element("input");
+    input.type = "number";
+    input.min = 1;
+    input.max = 240;
+    input.name = "minutes";
+    input.placeholder = "1–240 minutes";
+    input.value = log[key("indoor")].amount || "";
+    label.append(input);
+    $("metric-fields").append(label);
   }
-  $("metrics").onsubmit = e => {
+  $("metrics").onsubmit = (e) => {
     e.preventDefault();
-    if (dayAtOpen !== dayInIndia()) { $("dialog").close(); renderPlan(); notice("A new day has started."); return; }
-    const form = new FormData(e.target), minutes = Number(form.get("minutes"));
-    if (log[key("combine")]) log[key("combine")].amount = form.has("trip") ? 1 : 0;
-    if (log[key("indoor")]) log[key("indoor")].amount = validAmount("indoor", minutes) ? minutes : 0;
-    saveLog(); $("dialog").close(); notice("Impact details saved.");
+    if (dayAtOpen !== dayInIndia()) {
+      $("dialog").close();
+      renderPlan();
+      notice("A new day has started.");
+      return;
+    }
+    const form = new FormData(e.target),
+      minutes = Number(form.get("minutes"));
+    if (log[key("combine")])
+      log[key("combine")].amount = form.has("trip") ? 1 : 0;
+    if (log[key("indoor")])
+      log[key("indoor")].amount = validAmount("indoor", minutes) ? minutes : 0;
+    saveLog();
+    $("dialog").close();
+    notice("Impact details saved.");
   };
 };
 
 $("share").onclick = () => {
-  dialog("Share today’s plan", '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p>');
-  setOptions($("audience"), Object.keys(audiences).map(a => [a,a]));
-  const fill = () => { $("copy-status").textContent = ""; $("sharetext").value = communityBrief(city, dayInIndia(), air, airStamp(air,city), getCards(), $("audience").value); };
-  $("audience").onchange = fill; fill();
+  dialog(
+    "Share today’s plan",
+    '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p>',
+  );
+  setOptions(
+    $("audience"),
+    Object.keys(audiences).map((a) => [a, a]),
+  );
+  const fill = () => {
+    $("copy-status").textContent = "";
+    $("sharetext").value = communityBrief(
+      city,
+      dayInIndia(),
+      air,
+      airStamp(air, city),
+      getCards(),
+      $("audience").value,
+    );
+  };
+  $("audience").onchange = fill;
+  fill();
   $("copy").onclick = async () => {
-    try { await navigator.clipboard.writeText($("sharetext").value); $("copy-status").textContent = "Copied to clipboard."; }
-    catch { $("sharetext").focus(); $("sharetext").select(); $("copy-status").textContent = "Text selected. Use your device’s copy command."; }
+    try {
+      await navigator.clipboard.writeText($("sharetext").value);
+      $("copy-status").textContent = "Copied to clipboard.";
+    } catch {
+      $("sharetext").focus();
+      $("sharetext").select();
+      $("copy-status").textContent =
+        "Text selected. Use your device’s copy command.";
+    }
   };
 };
 
 function checkDay() {
   if (day === dayInIndia()) return;
-  day = dayInIndia(); log = loadLog(log); saveLog();
+  day = dayInIndia();
+  log = loadLog(log);
+  saveLog();
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   checkDay();
-  if (!usingExample && air.mode === "model" && Date.now()/1000 - air.time > 7200) refresh();
+  if (
+    !usingExample &&
+    air.mode === "model" &&
+    Date.now() / 1000 - air.time > 7200
+  )
+    refresh();
 });
 setInterval(checkDay, 60000);
 renderAir();

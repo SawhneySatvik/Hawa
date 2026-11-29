@@ -29,7 +29,7 @@ function drawCity() {
   for (let layer = 0; layer < 3; layer++) {
     const y = 126 + layer * 47,
       c = ["#d5a579", "#b78f68", "#887d60"][layer];
-    for (let x = -10; x < w; ) {
+    for (let x = -10; x < w;) {
       const width = 9 + random() * 32,
         top = y + random() * 57;
       rect(x, top, width, 300 - top, c);

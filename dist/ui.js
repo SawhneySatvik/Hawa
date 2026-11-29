@@ -1,4 +1,4 @@
-export const $ = id => document.getElementById(id);
+export const $ = (id) => document.getElementById(id);
 export function element(tag, text, className) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -6,7 +6,9 @@ export function element(tag, text, className) {
   return el;
 }
 export function setOptions(select, entries) {
-  select.replaceChildren(...entries.map(([label, value]) => new Option(label, value)));
+  select.replaceChildren(
+    ...entries.map(([label, value]) => new Option(label, value)),
+  );
 }
 export function dialog(title, html) {
   $("panel").innerHTML = html;
@@ -21,5 +23,7 @@ let timer;
 export function notice(text) {
   $("notice").textContent = text;
   clearTimeout(timer);
-  timer = setTimeout(() => { $("notice").textContent = ""; }, 5000);
+  timer = setTimeout(() => {
+    $("notice").textContent = "";
+  }, 5000);
 }

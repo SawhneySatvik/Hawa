@@ -1,0 +1,9 @@
+.qa
+.vercel
+.openai
+node_modules
+test-results
+media
+docs
+*.md
+.github

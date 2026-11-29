@@ -3,13 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests -p test_*.py",
+    "test:browser": "playwright test",
+    "format:check": "prettier --check dist \"api/*.js\" lib server.js \"tests/**/*.js\" \"scripts/*.mjs\" playwright.config.js package.json vercel.json",
+    "budget": "node scripts/budget.mjs",
+    "evaluate": "node scripts/evaluate.mjs"
   },
   "engines": {
     "node": "22.x"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "prettier": "3.10.1"
   }
 }
