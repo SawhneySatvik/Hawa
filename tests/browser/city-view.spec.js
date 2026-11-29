@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("an expanded hour becomes the departure only after confirmation and keeps school pickup fixed", async ({
   page,
 }) => {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#pickup").fill("09:00");
   await page.locator("#expand-scene").click();
   const range = page.getByRole("slider", { name: "Explore forecast hour" });
@@ -92,7 +92,7 @@ test("phone city view supports reduced motion, keyboard dismissal and a handoff 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 693 });
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#motion").click();
   await page.reload();
   await expect(page.locator("#motion")).toHaveText("Play scene");
@@ -127,7 +127,7 @@ test("phone city view supports reduced motion, keyboard dismissal and a handoff 
 test("the assistant answers a dashboard question directly and the suggested time can be undone", async ({
   page,
 }) => {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#quick-query").fill("What is the AQI?");
   await page.locator("#quick-query").press("Enter");
   await expect(page.locator("#answer")).toContainText("US AQI 218");

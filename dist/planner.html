@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#172b2c" />
+    <meta
+      name="description"
+      content="Check your city’s air, plan an essential trip and choose cleaner daily routines with Hawa."
+    />
+    <title>Hawa — Household air planner</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/mist.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to air brief</a>
+    <aside class="rail" aria-label="Workspace">
+      <a href="/" class="brand" data-home aria-label="Hawa home"
+        ><span class="airmark" aria-hidden="true"></span>hawa</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#top" aria-current="location"
+          ><span class="ico i-overview" aria-hidden="true"></span
+          ><span>Overview</span></a
+        ><a href="#timing"
+          ><span class="ico i-forecast" aria-hidden="true"></span
+          ><span>Planner</span></a
+        ><button id="nav-ask" type="button">
+          <span class="ico i-wave" aria-hidden="true"></span
+          ><span>Assistant</span></button
+        ><a href="#routine"
+          ><span class="ico i-leaf" aria-hidden="true"></span
+          ><span>Routines</span></a
+        ><a href="#impact"
+          ><span class="ico i-journal" aria-hidden="true"></span
+          ><span>Journal</span></a
+        >
+      </nav>
+      <div class="rail-end">
+        <canvas id="wind-print" aria-hidden="true"></canvas
+        ><a href="#sources"
+          ><span class="ico i-info" aria-hidden="true"></span>Data &amp;
+          sources</a
+        >
+      </div>
+    </aside>
+    <main id="top" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <a href="/" class="mobile-brand" data-home aria-label="Hawa home"
+            ><span class="airmark" aria-hidden="true"></span>hawa</a
+          >
+          <h1>Air overview</h1>
+        </div>
+        <div class="header-tools">
+          <label class="location"
+            ><span class="ico i-pin" aria-hidden="true"></span
+            ><select id="city" aria-label="City"></select
+            ><span class="ico i-chevron" aria-hidden="true"></span></label
+          ><button id="house" class="secondary" aria-label="Household">
+            <span class="ico i-house" aria-hidden="true"></span
+            ><span>Household</span>
+          </button>
+        </div>
+      </header>
+      <section class="cover" aria-labelledby="hero-title">
+        <div class="scene">
+          <div class="photographs" aria-hidden="true">
+            <picture data-city="Delhi" class="in-view"
+              ><source
+                media="(max-width: 700px) and (orientation: portrait)"
+                srcset="/delhi-portrait.webp" />
+              <img
+                src="/winter-rooftops.webp"
+                alt=""
+                width="1700"
+                height="567"
+                fetchpriority="high"
+            /></picture>
+          </div>
+          <canvas id="mist" aria-hidden="true"></canvas>
+        </div>
+        <div class="cover-content">
+          <div class="source-pill">
+            <i aria-hidden="true"></i><span id="source">CITY AIR</span>
+          </div>
+          <h2 id="hero-title">Air in <span id="city-title">Delhi</span></h2>
+          <div class="reading current-reading">
+            <strong id="aq">—</strong>
+            <div><span>US AQI</span><b id="level"></b></div>
+          </div>
+          <p id="advice"></p>
+          <div class="reading hourly-reading">
+            <strong id="scene-aq"></strong>
+            <div><span>Forecast US AQI</span><b id="scene-level"></b></div>
+          </div>
+          <a class="hero-action" href="#timing"
+            >Plan an outing
+            <span class="ico i-arrow" aria-hidden="true"></span></a
+          ><button id="hero-talk" class="hero-talk">
+            <span class="ico i-mic" aria-hidden="true"></span>Use voice
+          </button>
+        </div>
+        <div class="scene-tools">
+          <label class="cinema-location"
+            ><span class="ico i-pin" aria-hidden="true"></span
+            ><select id="scene-city" aria-label="City in expanded view"></select
+            ><span class="ico i-chevron" aria-hidden="true"></span
+          ></label>
+          <span id="scene-art-label">Artist’s impression</span>
+        </div>
+        <section class="scene-forecast" aria-label="Explore forecast hours">
+          <div class="scene-forecast-head">
+            <h3>Explore the hours</h3>
+            <span id="scene-kind"></span>
+          </div>
+          <div class="scene-track">
+            <div id="scene-bars" aria-hidden="true"></div>
+            <input
+              type="range"
+              id="scene-hour"
+              min="0"
+              max="11"
+              value="0"
+              step="1"
+              aria-label="Explore forecast hour"
+            />
+          </div>
+          <div class="scene-ticks" aria-hidden="true">
+            <span id="scene-first"></span><span id="scene-last"></span>
+          </div>
+          <div class="scene-choice">
+            <output for="scene-hour" id="scene-time"></output
+            ><button id="scene-use" class="hero-action" type="button">
+              Use this departure <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p id="scene-conflict" role="status"></p>
+        </section>
+        <button
+          id="expand-scene"
+          class="expand-scene"
+          aria-expanded="false"
+          aria-label="Expand city view"
+          title="Expand city view"
+        >
+          <span aria-hidden="true"></span><b id="expand-label">City view</b>
+        </button>
+        <div class="scene-controls">
+          <button id="motion" aria-pressed="false">Pause scene</button
+          ><button
+            id="clear-mist"
+            aria-pressed="false"
+            title="Clear or restore the illustrative haze"
+          >
+            Lift the mist
+          </button>
+        </div>
+      </section>
+      <div class="provenance">
+        <span id="pm"></span><span id="stamp"></span>
+        <div>
+          <button id="live">Refresh air data</button
+          ><button id="sample" hidden>Use winter example</button>
+        </div>
+      </div>
+      <p id="air-status" role="status"></p>
+      <noscript
+        >Enable JavaScript to compare departure times and use the household
+        planner.</noscript
+      >
+      <div class="workbench">
+        <section
+          id="timing"
+          class="surface planner"
+          aria-labelledby="timing-title"
+        >
+          <div class="panelhead">
+            <div class="section-mark">
+              <span class="ico i-forecast" aria-hidden="true"></span>Day planner
+            </div>
+            <span class="zone">IST</span>
+          </div>
+          <h2 id="timing-title">When could you go?</h2>
+          <div class="chart">
+            <div class="chart-caption">
+              <span id="forecast-label"></span>
+              <div class="plot-stepper">
+                <button
+                  id="earlier"
+                  type="button"
+                  aria-label="Previous forecast hour"
+                >
+                  ‹</button
+                ><output id="errand-label" for="errand-hour"></output
+                ><button
+                  id="later"
+                  type="button"
+                  aria-label="Next forecast hour"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div class="plot">
+              <canvas id="air-curve" aria-hidden="true"></canvas
+              ><input
+                type="range"
+                id="errand-hour"
+                min="0"
+                max="11"
+                value="0"
+                step="1"
+                aria-label="Market departure hour"
+              />
+            </div>
+            <ol id="hour-chart" aria-hidden="true"></ol>
+          </div>
+          <div class="schedule">
+            <label class="field"
+              >Planned departure<select id="departure"></select></label
+            ><label class="field"
+              >Allow a delay<select id="flex">
+                <option value="0">My time is fixed</option>
+                <option value="2">Up to 2 hours</option>
+                <option value="4" selected>Up to 4 hours</option>
+                <option value="6">Up to 6 hours</option>
+              </select></label
+            ><label class="field"
+              >School pickup<input type="time" id="pickup" value="15:15"
+            /></label>
+          </div>
+          <div class="recommendation">
+            <div class="recommendation-head">
+              <span class="ico i-clock" aria-hidden="true"></span
+              ><strong id="suggestion-title">Departure comparison</strong>
+            </div>
+            <p id="window-result" role="status"></p>
+            <button id="apply-best" class="use-time" hidden></button>
+          </div>
+          <details id="forecast-details">
+            <summary>Hourly values and source</summary>
+            <p id="forecast-source"></p>
+            <table>
+              <caption class="sr">
+                Hourly city US AQI estimates
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Hour (IST)</th>
+                  <th scope="col">US AQI</th>
+                  <th scope="col">Category</th>
+                </tr>
+              </thead>
+              <tbody id="hours"></tbody>
+            </table>
+          </details>
+        </section>
+        <aside id="assistant-card" aria-labelledby="assistant-title">
+          <div class="assistant-art" aria-hidden="true">
+            <canvas id="voice-form"></canvas>
+          </div>
+          <div class="assistant-content">
+            <span class="section-mark"
+              ><span class="ico i-wave" aria-hidden="true"></span>Household
+              assistant</span
+            >
+            <h2 id="assistant-title">Ask Hawa</h2>
+            <p>What needs to fit into your day?</p>
+            <form id="quick-ask">
+              <label class="sr" for="quick-query"
+                >Ask your household air planner</label
+              ><input
+                id="quick-query"
+                maxlength="280"
+                placeholder="Can my market trip wait?"
+                autocomplete="off"
+              /><button id="ask" aria-label="Ask Hawa" title="Ask Hawa">
+                <span class="ico i-send" aria-hidden="true"></span>
+              </button>
+            </form>
+            <button id="talk" class="voice-action">
+              <span class="ico i-mic" aria-hidden="true"></span>Talk to Hawa
+            </button>
+          </div>
+        </aside>
+      </div>
+      <section
+        id="routine"
+        class="section-block"
+        aria-labelledby="routine-title"
+      >
+        <div class="section-heading">
+          <div>
+            <h2 id="routine-title">Household routines</h2>
+            <p id="summary"></p>
+          </div>
+          <span id="routine-count" class="count"></span>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="impact" class="section-block" aria-labelledby="impact-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="impact-title">Your journal</h2>
+            <p>Changes recorded today on this device.</p>
+          </div>
+          <button class="secondary" id="share">
+            <span class="ico i-share" aria-hidden="true"></span>Share community
+            brief
+          </button>
+        </div>
+        <div id="ledger"></div>
+        <div class="impact-note">
+          <p id="amounts"></p>
+          <button id="details" class="text-btn" hidden>
+            Add impact details
+          </button>
+        </div>
+        <div id="shared-inbox"></div>
+      </section>
+      <details id="sources">
+        <summary>Sources and how Hawa works</summary>
+        <p>
+          City-centre estimates come from the Copernicus Atmosphere Monitoring
+          Service (CAMS) through
+          <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a
+          >. The scale is US AQI. India’s official AQI uses different
+          thresholds. Check
+          <a href="https://airquality.cpcb.gov.in/AQI_India/"
+            >CPCB’s National AQI dashboard</a
+          >
+          for official Indian observations.
+        </p>
+        <p>
+          Routine guidance draws on
+          <a href="https://ncdc.mohfw.gov.in/uploads/pdf/air1.pdf"
+            >India’s NCDC air pollution handbook</a
+          >
+          and the
+          <a
+            href="https://www.epa.gov/indoor-air-quality-iaq/sources-indoor-particulate-matter-pm"
+            >EPA guide to indoor particle sources</a
+          >. Indoor conditions, roadside exposure and individual health needs
+          can differ. Follow local advisories.
+        </p>
+        <p>
+          Ask Hawa uses a language model to prioritise eligible routines. Hawa
+          supplies the action and impact text. City estimates and every marked
+          change have their own source. Household settings and check-offs are
+          stored in this browser.
+        </p>
+      </details>
+      <footer>
+        <span>Hawa</span
+        ><a href="https://github.com/SawhneySatvik/Hawa"
+          >Public prototype source ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="city-view" aria-labelledby="hero-title"></dialog>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dismiss">
+        <button aria-label="Close dialog" class="close">×</button>
+      </form>
+      <div id="panel"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

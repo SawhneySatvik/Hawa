@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function sample(page) {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await expect(page.locator("#source")).toHaveText("ILLUSTRATIVE WINTER DAY");
 }
 const close = (page) =>
@@ -135,7 +135,7 @@ test("a slow city response cannot overwrite a newly selected city; an outage pre
       json: { mode: "model", aq: 121, pm: 44, time: now, hours: [] },
     }),
   );
-  await page.goto("/");
+  await page.goto("/planner.html");
   await page.locator("#city").selectOption("Mumbai");
   await expect(page.locator("#aq")).toHaveText("121");
   release();
@@ -164,7 +164,7 @@ test("offline first visit works with corrupt persisted settings; sharing preserv
   await page.route("https://air-quality-api.open-meteo.com/**", (route) =>
     route.abort(),
   );
-  await page.goto("/");
+  await page.goto("/planner.html");
   await expect(page.locator("#air-status")).toContainText("winter example");
   await page.locator("#share").click();
   await page.getByLabel("Who is the brief for?").selectOption("School");

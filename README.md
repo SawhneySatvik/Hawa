@@ -6,7 +6,7 @@
 
 [Watch the 12-second city view](media/Hawa-city-view.mp4) · [Read the verification report](docs/VERIFICATION.md)
 
-![Hawa’s air overview shows Delhi’s illustrative reading, an hourly forecast and a household assistant](docs/assets/air-overview.webp)
+![Hawa’s landing page introduces the household planner against the Delhi skyline.](docs/assets/homepage.webp)
 
 Delhi, Mumbai, Bengaluru, Lucknow and Kolkata each have wide and portrait city artwork. Open **City view** to move through the haze, compare the forecast by hour and set a departure around school pickup. **Pause scene** remembers a device preference. **Lift the mist** clears the animated layer. The artwork is an artist’s impression. The air reading has its own source and timestamp.
 
@@ -21,7 +21,7 @@ npm ci
 npm start
 ```
 
-Open [the local planner](http://127.0.0.1:4173/) for a city model estimate or [the repeatable winter example](http://127.0.0.1:4173/?demo=1). The [expanded city view](http://127.0.0.1:4173/?demo=1&view=city) opens directly in the winter example. The Node server binds to loopback. Set `PORT` to use a different port. The local SQLite database is created automatically on the first shared brief. The browser loads native ES modules and first-party art.
+Open [Hawa’s homepage](http://127.0.0.1:4173/), choose a city and select **Plan my day**. [Open the planner directly](http://127.0.0.1:4173/planner.html) for a city model estimate. The [demo homepage](http://127.0.0.1:4173/?demo=1) carries the winter example into the planner. The [expanded city view](http://127.0.0.1:4173/?demo=1&view=city) opens directly in the winter example. The Node server binds to loopback. Set `PORT` to use a different port. The local SQLite database is created automatically on the first shared brief. The browser loads native ES modules and first-party art.
 
 ### Enable real local AI
 

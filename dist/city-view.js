@@ -3,13 +3,8 @@ import { matchesPickup } from "./constraints.js";
 import { level } from "./model.js";
 import { $, setOptions } from "./ui.js";
 
-const scenes = {
-  Delhi: "winter-rooftops",
-  Mumbai: "mumbai-skyline",
-  Bengaluru: "bengaluru-skyline",
-  Lucknow: "lucknow-skyline",
-  Kolkata: "kolkata-skyline",
-};
+import { cityArtwork, scenes } from "./city-art.js";
+
 const cover = document.querySelector(".cover");
 const photos = cover.querySelector(".photographs");
 const theater = $("city-view"),
@@ -17,53 +12,8 @@ const theater = $("city-view"),
   range = $("scene-hour");
 const anchor = document.createComment("city scene");
 cover.before(anchor);
-let requestedCity, air, selectedTime;
-let photoRevision = 0;
-
-async function changePhoto(city) {
-  if (requestedCity === city) return;
-  requestedCity = city;
-  const revision = ++photoRevision;
-  const current = photos.querySelector(".in-view");
-  if (current.dataset.city === city) {
-    photos.hidden = false;
-    $("scene-art-label").textContent = "Artist’s impression";
-    return;
-  }
-  const next = document.createElement("picture");
-  next.dataset.city = city;
-  const source = document.createElement("source");
-  source.media = "(max-width: 700px) and (orientation: portrait)";
-  source.srcset = "/" + city.toLowerCase() + "-portrait.webp";
-  const image = new Image();
-  image.alt = "";
-  next.append(source, image);
-  image.src = "/" + scenes[city] + ".webp";
-  photos.append(next);
-  try {
-    await image.decode();
-  } catch {
-    next.remove();
-    if (revision === photoRevision) {
-      photos.hidden = true;
-      requestedCity = undefined;
-      $("scene-art-label").textContent = "Artwork unavailable";
-    }
-    return;
-  }
-  if (revision !== photoRevision) {
-    next.remove();
-    return;
-  }
-  photos.hidden = false;
-  $("scene-art-label").textContent = "Artist’s impression";
-  // Start from the transparent state even when the image was already cached.
-  next.getBoundingClientRect();
-  next.classList.add("in-view");
-  current.classList.remove("in-view");
-  setTimeout(() => current.remove(), 720);
-}
-
+const changePhoto = cityArtwork(photos, $("scene-art-label"));
+let air, selectedTime;
 setOptions(
   $("scene-city"),
   Object.keys(scenes).map((city) => [city, city]),

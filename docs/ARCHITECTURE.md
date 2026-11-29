@@ -33,7 +33,8 @@ A model can choose a less relevant eligible action. “Suggest another change”
 | `dist/model.js`, `dist/air.js`, `dist/state.js` | Reviewed household rules, data validation, time arithmetic, persistence and journal calculations |
 | `dist/answers.js`, `dist/assistant.js` | On-device factual questions, bounded inference and follow-up interaction |
 | `dist/app.js`, `dist/forecast.js`, `dist/air-chart.js`, `dist/ui.js` | Browser orchestration, departure comparison, chart and accessible controls |
-| `dist/city-view.js`, `dist/mist.js`, `dist/workspace.js` | Responsive city artwork, expanded hourly explorer, masked haze, navigation and assistant line drawing |
+| `dist/index.html`, `dist/landing.js`, `dist/planner.html` | Public introduction, city selection, and direct household planner entry. Existing shared briefs and city-view links resolve to the planner. |
+| `dist/city-view.js`, `dist/city-art.js`, `dist/mist.js`, `dist/workspace.js` | Responsive city artwork, expanded hourly explorer, masked haze, navigation and assistant line drawing |
 | `api/air.js`, `api/plan.js`, `api/prioritize.py` | Cached air feed, validated provider selection, hosted model |
 | `lib/http.js`, `lib/ollama.js`, `server.js` | Shared HTTP rules, small-model prompt and loopback development server |
 

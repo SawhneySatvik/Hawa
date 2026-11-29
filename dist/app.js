@@ -27,12 +27,21 @@ import { showForecast } from "./forecast.js";
 import "./workspace.js";
 import { showCityScene, leaveCityView } from "./city-view.js";
 
+const entry = new URLSearchParams(location.search);
 let { city, profile } = loadSettings();
+if (Object.hasOwn(cities, entry.get("city"))) {
+  city = entry.get("city");
+  write("city", city);
+}
+if (entry.get("demo") === "1") {
+  for (const link of document.querySelectorAll("[data-home]"))
+    link.href = "/?demo=1";
+}
 let log = loadLog(read("log", {}));
 write("log", log);
 let air = sampleAir(city);
 let request;
-let usingExample = new URLSearchParams(location.search).get("demo") === "1";
+let usingExample = entry.get("demo") === "1";
 let day = dayInIndia();
 const getCards = () => actions(profile, air.aq);
 const key = (id) => logKey(dayInIndia(), city, id);
@@ -200,6 +209,11 @@ $("city").value = city;
 $("city").onchange = () => {
   request?.abort();
   city = $("city").value;
+  if (entry.has("city")) {
+    const url = new URL(location.href);
+    url.searchParams.set("city", city);
+    history.replaceState(history.state, "", url);
+  }
   write("city", city);
   air = sampleAir(city);
   $("live").disabled = false;

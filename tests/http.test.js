@@ -23,7 +23,10 @@ const post = (body, headers = {}) =>
 test("HTTP shell, source modules, MIME and security headers work through the normal entry point", async () => {
   const r = await fetch(base);
   assert.equal(r.status, 200);
-  assert.match(await r.text(), /When could you go/);
+  assert.match(await r.text(), /Open planner/);
+  const planner = await fetch(base + "/planner.html");
+  assert.equal(planner.status, 200);
+  assert.match(await planner.text(), /When could you go/);
   assert.match(r.headers.get("content-security-policy"), /object-src 'none'/);
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
   for (const path of [

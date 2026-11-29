@@ -13,7 +13,7 @@ export function attachShareLink(city, mode) {
       });
       if (!r.ok) throw Error();
       const data = await r.json(),
-        url = new URL("/", location.origin);
+        url = new URL("/planner.html", location.origin);
       url.searchParams.set("brief", data.id);
       const link = element("a", url.href);
       link.href = url.href;

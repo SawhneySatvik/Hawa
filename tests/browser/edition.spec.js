@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("keyboard controls clear fog and scrub an errand independently of school pickup", async ({
   page,
 }) => {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   const canvas = page.locator("#mist");
   const opacity = () =>
     canvas.evaluate(
@@ -37,7 +37,7 @@ test("keyboard controls clear fog and scrub an errand independently of school pi
 test("a reviewed spoken or typed constraint reaches ADK and applies a feasible departure", async ({
   page,
 }) => {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#talk").click();
   await page.locator("#voice-language").selectOption("hi-IN");
   await expect(page.locator("#start-live")).toBeDisabled();
@@ -59,7 +59,7 @@ test("two browsers open a durable school brief and reload preserves acknowledgem
   browser,
   page,
 }) => {
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#share").click();
   await page.locator("#audience").selectOption("School");
   await page.locator("#create-link").click();
@@ -82,7 +82,7 @@ test("voice dialog reflows and passes accessibility checks at phone width", asyn
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#talk").click();
   await page
     .locator("#dialog")
@@ -168,7 +168,7 @@ test("a simulated streaming session captions both speakers and releases the micr
       });
     },
   );
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#talk").click();
   await page.locator("#start-live").click();
   await expect(page.locator("#voice-lines")).toContainText(
@@ -207,7 +207,7 @@ test("device dictation supplies the selected language and reviewed Bengali text 
       abort() {}
     };
   });
-  await page.goto("/?demo=1");
+  await page.goto("/planner.html?demo=1");
   await page.locator("#talk").click();
   await page.locator("#voice-language").selectOption("bn-IN");
   await page.locator("#dictate").click();
