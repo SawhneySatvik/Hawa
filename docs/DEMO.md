@@ -1,6 +1,8 @@
-# Demo transcript
+# Earlier local demonstration transcript
 
-The narrated walkthrough uses the Delhi winter example, actual local Ollama inference through Google ADK, a SQLite community link and the no-key voice interface. [Play the recording](../media/Hawa-demo.mp4)
+This transcript accompanies the earlier illustrated edition. For the current public experience, open the [Delhi winter example](https://hawa-household-air.vercel.app/?demo=1), ask “I cannot leave before 4 pm.” and copy the School brief. Hosted voice and seven-day links are paused.
+
+The earlier local walkthrough uses the Delhi winter example, actual local Ollama inference through Google ADK, a SQLite community link and the no-key voice interface. [Play the recording](../media/Hawa-demo.mp4)
 
 ## 0:00 · Delhi in winter
 

@@ -1,6 +1,6 @@
 # Verification report
 
-**Production release review · 29 November 2026.** The Vercel production deployment `dpl_61EuxPb2J5RxRqJ2JWvTPCC9MK7x` serves the landing page and household planner. The GitHub repository still holds the earlier public prototype. [Open Hawa](https://hawa-household-air.vercel.app)
+**Production release review · 29 November 2026.** The Vercel production deployment `dpl_61EuxPb2J5RxRqJ2JWvTPCC9MK7x` serves the landing page and household planner. The reviewed application is at commit `a16a07e` on `main`. [Open Hawa](https://hawa-household-air.vercel.app)
 
 ## Public release checks
 
@@ -91,6 +91,6 @@ The hourly visual has an equivalent table. Colour is accompanied by a written ai
 
 ## Release evidence
 
-The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. A local Vercel preview build succeeded with static assets, five Node functions and one Python function. Remote libSQL and managed Redis were outside the release check. The package contains the current implementation and evidence. The GitHub prototype is at commit `872d752` on the public branch `main`. The production site uses the reviewed release above.
+The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. A local Vercel preview build succeeded with static assets, five Node functions and one Python function. Remote libSQL and managed Redis were outside the release check. The package contains the current implementation and evidence. The initial prototype is preserved at commit `872d752`. The production site uses the reviewed application at `a16a07e`.
 
 The recording is 1280 × 800 H.264 video with AAC narration and a selectable English subtitle track. The slide deck is an eight-page PDF with a local, editable HTML source and captured interface images. No competition form was submitted as part of this release.

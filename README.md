@@ -4,13 +4,13 @@
 
 **PromptWars Virtual · Main Challenge 06 · Urban Air Quality Assistant**
 
-[Watch the 12-second city view](media/Hawa-city-view.mp4) · [Read the verification report](docs/VERIFICATION.md)
+[Try the Delhi winter example](https://hawa-household-air.vercel.app/?demo=1) · [Read the LinkedIn build story](https://lnkd.in/p/gJtp57eD) · [Verification report](docs/VERIFICATION.md)
 
 ![Hawa’s landing page introduces the household planner against the Delhi skyline.](docs/assets/homepage.webp)
 
 Delhi, Mumbai, Bengaluru, Lucknow and Kolkata each have wide and portrait city artwork. Open **City view** to move through the haze, compare the forecast by hour and set a departure around school pickup. **Pause scene** remembers a device preference. **Lift the mist** clears the animated layer. The artwork is an artist’s impression. The air reading has its own source and timestamp.
 
-The [narrated walkthrough](media/Hawa-demo.mp4) and [eight-slide pitch](media/Hawa-PromptWars.pdf) document the earlier illustrated edition. The production site includes the landing page and household planner. Voice and seven-day shared links are switched off there. The public GitHub repository holds the earlier prototype. [Open Hawa](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
+The [narrated walkthrough](media/Hawa-demo.mp4) and [eight-slide pitch](media/Hawa-PromptWars.pdf) document the earlier illustrated edition. The production site includes the landing page and household planner. Voice and seven-day shared links are switched off there. [Open Hawa](https://hawa-household-air.vercel.app) · [Watch the 12-second city view](media/Hawa-city-view.mp4)
 
 ## Try the local release
 

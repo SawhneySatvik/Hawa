@@ -17,7 +17,7 @@ The original Hawa prototype had five city examples, household settings, three da
 
 Open the source of the actual local model prompt in `lib/ollama.js`, the hosted extraction prompt in `api/prioritize.py` and the shared scenario definitions in `tests/fixtures/scenarios.json`. The current recording exercises an explicit departure limit and an actual local dinner recommendation.
 
-The local Git history uses one branch, `main`. The public repository holds the initial prototype. Later revisions and the submission media are local per the owner’s publishing decision.
+The release history follows one branch, `main`. Commit `872d752` contains the initial prototype. Commit `a16a07e` contains the reviewed application deployed to Vercel. [Build-in-public post](https://lnkd.in/p/gJtp57eD)
 
 ## Illustrated edition
 
