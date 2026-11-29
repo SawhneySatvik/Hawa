@@ -1,0 +1,11 @@
+.vercel
+node_modules
+.env*
+__pycache__/
+*.pyc
+.openai/
+.venv/
+.qa/
+playwright-report/
+test-results/
+.DS_Store

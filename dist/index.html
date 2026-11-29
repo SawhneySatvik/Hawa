@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#183e33" />
+    <title>Hawa — Your household air planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="art.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="brand" aria-label="Hawa home"
+        ><span class="mark">≋</span>hawa<span class="branddot">.</span></a
+      >
+      <nav>
+        <a href="#top">Air brief</a><a href="#routine">Daily plan</a
+        ><a href="#impact">Impact</a>
+      </nav>
+      <button id="house" class="outline">☷ &nbsp; Household</button>
+    </header>
+    <main id="top">
+      <div class="mast">
+        <div>
+          <div class="kicker">
+            <span class="line"></span> HOUSEHOLD AIR JOURNAL
+          </div>
+          <h1>Your air brief<span>.</span></h1>
+        </div>
+        <label class="city"
+          >⌖
+          <select id="city" aria-label="City"></select
+        ></label>
+      </div>
+      <section class="hero" aria-label="City air conditions">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="reading">
+          <div class="kicker" id="source"></div>
+          <div class="metric">
+            <strong id="aq"></strong>
+            <div>US AQI<br /><b id="level"></b></div>
+          </div>
+          <p id="advice"></p>
+          <div class="data">
+            <span id="pm"></span><button id="live">Refresh air data</button>
+          </div>
+        </div>
+      </section>
+      <div class="caption">
+        <span id="stamp"></span><a href="#sources">Data &amp; sources ↗</a>
+      </div>
+      <section id="routine">
+        <div class="sectionhead">
+          <div>
+            <div class="kicker"><span class="line"></span> DAILY ROUTINE</div>
+            <h2>Your household plan</h2>
+            <p id="summary"></p>
+          </div>
+          <button id="ask" class="primary">✧ &nbsp; Ask Hawa</button>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="impact">
+        <div class="sectionhead">
+          <div>
+            <div class="kicker"><span class="line"></span> YOUR IMPACT</div>
+            <h2>Changes you made today</h2>
+          </div>
+          <button class="outline" id="share">Share community brief</button>
+        </div>
+        <div id="ledger"></div>
+      </section>
+      <details id="sources">
+        <summary>Sources and how Hawa works</summary>
+        <p>
+          Current air data uses city-centre estimates from the Copernicus
+          Atmosphere Monitoring Service (CAMS) via
+          <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a
+          >. US AQI uses a different scale from India’s National AQI. Streets
+          and indoor spaces can differ. Sample mode uses a fixed illustrative
+          winter day.
+        </p>
+        <p>
+          Routine guidance draws on
+          <a href="https://ncdc.mohfw.gov.in/uploads/pdf/air1.pdf"
+            >India’s NCDC air pollution advisory</a
+          >
+          and
+          <a href="https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/"
+            >AirNow particle-reduction guidance</a
+          >. Check local advisories. Impact reflects changes you mark as done.
+          Hawa has no indoor sensor.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span class="brand small">hawa.</span><span>A household air journal</span>
+    </footer>
+    <dialog id="dialog">
+      <form method="dialog">
+        <button aria-label="Close dialog" class="close">×</button>
+      </form>
+      <div id="panel"></div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>
