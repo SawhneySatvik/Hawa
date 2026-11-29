@@ -1,3 +1,4 @@
+import { features } from "../lib/features.js";
 import { GoogleGenAI } from "@google/genai";
 import { json, postError } from "../lib/http.js";
 import { withQuota } from "../lib/cache.js";
@@ -9,9 +10,16 @@ let localWindow = 0,
   localCount = 0;
 export default async function voice(req, res) {
   if (req.method === "GET")
-    return json(res, 200, { available: Boolean(process.env.GEMINI_API_KEY) });
+    return json(res, 200, {
+      available: features().voice && Boolean(process.env.GEMINI_API_KEY),
+    });
   const invalid = postError(req);
   if (invalid) return json(res, invalid[0], { error: invalid[1] });
+  if (!features().voice)
+    return json(res, 503, {
+      error:
+        "Voice is disabled on this deployment. Type your question in Ask Hawa.",
+    });
   const { city, mode, language } = req.body || {};
   if (
     !Object.hasOwn(cities, city) ||

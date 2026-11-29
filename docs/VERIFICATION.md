@@ -1,6 +1,17 @@
 # Verification report
 
-**Local release review · 29 November 2026.** The application, browser journeys and recording ran on this machine. The public repository and earlier public production site are prototype references. A Vercel preview exercised the enhanced Python function before the final local refinements.
+**Production release review · 29 November 2026.** The Vercel production deployment `dpl_61EuxPb2J5RxRqJ2JWvTPCC9MK7x` serves the landing page and household planner. The GitHub repository still holds the earlier public prototype. [Open Hawa](https://hawa-household-air.vercel.app)
+
+## Public release checks
+
+| Check | Observed result |
+| --- | --- |
+| Published assets | All 40 static files matched the reviewed copies byte for byte, including the homepage and planner. The homepage returned the expected Content Security Policy. |
+| Desktop and phone | Chrome at 1366 and 390 pixels opened the demo homepage, selected Mumbai, entered the planner, received a typed answer and opened a copyable neighbourhood brief. Both journeys completed without a page error. |
+| Forecast and AI | The public endpoint returned a current Delhi model estimate with 12 hourly values. Google ADK returned the expected departure for a 4 pm lower bound in the Delhi example. Google FLAN-T5 selected the expected action for all eight authored household scenarios. |
+| Disabled features | Public configuration reported voice and shared links off. The planner hid both controls. Token issuance and shared-link creation each returned HTTP 503. The app continued to offer typed questions and copyable briefs. |
+| Local Gemini Live | The local server issued a one-use token for `gemini-3.8-live`. A real constrained WebSocket session returned audio and an output caption for a synthetic text greeting. This check used no microphone. |
+
 
 ## Results by evaluation area
 
@@ -9,7 +20,7 @@
 | Code quality | Prettier across maintained JS, HTML and CSS. HTTP and inference responsibilities have separate modules. | Formatting check passed. Shared action rules are used by the UI and the Node API. |
 | Security | API method, origin, JSON, size and eligible-output checks. Failure and busy paths in Python. Direct and transitive release advisories checked via PyPI, plus npm audit at install. | Negative-path tests passed. At review time the 22 pinned Python releases had no active advisories reported by PyPI. npm reported zero known vulnerabilities in the installed JS tree. |
 | Efficiency | Browser shell with no third-party runtime assets. `npm run budget` measures tracked bytes, packed Git history and gzip bytes for each static file. `/api/air` bounds the forecast and sets explicit cache headers. | Maintained browser code totals about 49 KB gzipped. The desktop Delhi cover is 100 KB and the bundled DM Sans font is 37 KB. The browser selects the portrait or landscape city image for the viewport. Three routine illustrations load lazily. The repository budget gate requires both tracked data and packed history to remain below 10,000,000 bytes. |
-| Testing | 21 Node tests, 3 Python tests, 28 browser journeys, 60 departure cases through the ADK runner and two real model runs on eight authored scenarios each. | Core, browser and model checks passed. The earlier narrated recording includes actual local Ollama output, Google ADK tools and a persistent local community link. The city-view clip captures the redesigned interface. |
+| Testing | 22 Node tests, 3 Python tests, 29 browser journeys, 60 departure cases through the ADK runner and two real model runs on eight authored scenarios each. | Core, browser and model checks passed. The earlier narrated recording includes actual local Ollama output, Google ADK tools and a persistent local community link. The city-view clip captures the redesigned interface. |
 | Accessibility | Keyboard navigation, modal focus and return, accessible table, explicit data labels, reflow and axe scans. | No violations reported in the scanned states. Details below. |
 | Problem alignment | Five cities, three household groups, three travel modes, two fuels and four indoor priorities. Essential-trip timing, three audience briefs and self-reported quantities. | A rules test covers 72 household combinations at seven AQI values. A browser journey changes settings, logs details, reloads, switches city and undoes a choice. |
 
@@ -34,7 +45,7 @@ Run the commands in the README from a fresh checkout. The ordinary test suites a
 | Sixty frozen departure scenarios | `npm run eval:planner` passed 60/60. Twelve authored English formulations at five clock times check the parsed bounds, eligible-hour count, minimum and earliest tie, or a clarification when the user specifies a finish deadline. The questions were committed before the implementation. |
 | Additional time and language boundaries | Ambiguous hours, same-hour pickup, cross-midnight exclusion, a negated “until” and one equivalent departure phrase across seven language choices passed. This is limited phrase coverage, not a language fluency benchmark. |
 | SDK request | A transport fixture captured the Google Gen AI SDK request. It contained a one-use token request, the locked model, city provenance, chosen language and both transcription settings. |
-| Audio and dictation | A browser WebSocket fixture exercised PCM input, audio playback and interruption, captions, editable text and microphone release on dismissal. A browser recognition fixture supplied Bengali text to the real local time planner. No-key fallback passed. Native speech recognition accuracy and real Gemini conversation quality remain unmeasured. |
+| Audio and dictation | A browser WebSocket fixture exercised PCM input, audio playback and interruption, captions, editable text and microphone release on dismissal. A browser recognition fixture supplied Bengali text to the real local time planner. No-key fallback passed. A separate authenticated local session sent a short synthetic text prompt through a constrained Gemini Live connection and received audio and an output caption. Native dictation accuracy and conversation quality remain unmeasured. |
 | Redis | A real disposable Redis server recorded one upstream fetch for two reads, TTL expiry, rate limiting, and successful forecast retrieval after Redis stopped. |
 | Persistence | A file-backed SQLite database was reopened and checked. A transaction prevented a repeated acknowledgement from being counted twice. Expired links stopped resolving. A two-browser HTTP journey created, opened, acknowledged and reloaded a school link. |
 | Dependency and package checks | A compatible override for the affected ADK transitive dependency paths brought the npm advisory count to zero on the reviewed lockfile. `npm run format:check`, `git diff --check` and the Vercel local build passed. |
@@ -70,7 +81,7 @@ The first run downloads the three pinned model artifacts. `requirements.in` list
 | Incense indoors | Incense priority | Keep one room smoke-free | Matched | Matched |
 | Fixed car trip, outdoor play | Travel action already declined | Move play indoors | Matched | Matched |
 
-The eight questions are authored development and regression scenarios. The numbers describe these runs. Unseen wording, ambiguous requests, other languages and other models can produce different choices. The optional Gemini account path has no live evaluation in this release.
+The eight questions are authored development and regression scenarios. The numbers describe these runs. Unseen wording, ambiguous requests, other languages and other models can produce different choices. The optional Gemini AI Gateway routine-ranking path was outside this release check.
 
 ## Accessibility
 
@@ -80,6 +91,6 @@ The hourly visual has an equivalent table. Colour is accompanied by a written ai
 
 ## Release evidence
 
-The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. A local Vercel preview build succeeded with static assets, five Node functions and one Python function. Remote libSQL, managed Redis and authenticated Gemini Live were not exercised. The package contains the current implementation and evidence. The externally published prototype is at Git commit `872d752` on the sole public branch `main`.
+The public preview returned a real Google FLAN-T5 response to the fictional school-pickup question, selecting the travel category and returning a grounded phrase. A local Vercel preview build succeeded with static assets, five Node functions and one Python function. Remote libSQL and managed Redis were outside the release check. The package contains the current implementation and evidence. The GitHub prototype is at commit `872d752` on the public branch `main`. The production site uses the reviewed release above.
 
 The recording is 1280 × 800 H.264 video with AAC narration and a selectable English subtitle track. The slide deck is an eight-page PDF with a local, editable HTML source and captured interface images. No competition form was submitted as part of this release.

@@ -10,7 +10,7 @@
 
 Delhi, Mumbai, Bengaluru, Lucknow and Kolkata each have wide and portrait city artwork. Open **City view** to move through the haze, compare the forecast by hour and set a departure around school pickup. **Pause scene** remembers a device preference. **Lift the mist** clears the animated layer. The artwork is an artist’s impression. The air reading has its own source and timestamp.
 
-The [narrated walkthrough](media/Hawa-demo.mp4) and [eight-slide pitch](media/Hawa-PromptWars.pdf) document the earlier illustrated edition. The public deployment and public source also precede this local redesign. [Public prototype](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
+The [narrated walkthrough](media/Hawa-demo.mp4) and [eight-slide pitch](media/Hawa-PromptWars.pdf) document the earlier illustrated edition. The production site includes the landing page and household planner. Voice and seven-day shared links are switched off there. The public GitHub repository holds the earlier prototype. [Open Hawa](https://hawa-household-air.vercel.app) · [Public prototype repository](https://github.com/SawhneySatvik/Hawa)
 
 ## Try the local release
 
@@ -43,7 +43,7 @@ For shared city caching and voice quotas, run Redis locally in a separate termin
 redis-server --bind 127.0.0.1 --port 16385 --save "" --appendonly no
 ```
 
-Start Hawa with `REDIS_URL=redis://127.0.0.1:16385 npm start`. Hawa still serves the forecast and planner if Redis is offline. The voice endpoint uses a process quota on loopback and requires Redis for remote issuance. For Gemini Live, place a server-side `GEMINI_API_KEY` in `.env.local` and restart. A click starts a session of up to five minutes. Without a key, the voice panel offers browser dictation where supported and editable text. Captions remain in the open dialog. Google account audio was not exercised in the verification run. [Gemini Live](https://aistudio.google.com/docs/live-api) · [Ephemeral session credentials](https://aistudio.google.com/docs/live-api/ephemeral-tokens)
+Start Hawa with `REDIS_URL=redis://127.0.0.1:16385 npm start`. Hawa still serves the forecast and planner if Redis is offline. The voice endpoint uses a process quota on loopback and requires Redis for remote issuance. For Gemini Live, set `GEMINI_API_KEY` in `.env` or `.env.local` and restart. Local overrides in `.env.local` take precedence over values in `.env`. On Vercel, set the key as a sensitive production variable. A click starts a session of up to five minutes. Without a key, the voice panel offers browser dictation where supported and editable text. Captions remain in the open dialog. A local release check used a short synthetic prompt and verified returned PCM audio and an output caption. [Gemini Live](https://aistudio.google.com/docs/live-api) · [Ephemeral session credentials](https://aistudio.google.com/docs/live-api/ephemeral-tokens)
 
 ### A two-minute reviewer journey
 
@@ -89,11 +89,13 @@ With the local app and Ollama running, `npm run evaluate` makes eight real reque
 
 ## Vercel configuration
 
-Use the directory containing `vercel.json` as the project root. The checked-in `dist/` directory is the static output. Five Node routes handle air data, routine ranking, departure planning, community briefs and voice tokens. The Python 3.12 function provides FLAN inference. The runtime downloads digest-verified model files on its first use and reuses the warm sessions. A cold start requires access to the pinned Hugging Face revision.
+Use the directory containing `vercel.json` as the project root. The checked-in `dist/` directory is the static output. Six Node routes handle feature availability, air data, routine ranking, departure planning, community briefs and voice tokens. The Python 3.12 function provides FLAN inference. The runtime downloads digest-verified model files on its first use and reuses the warm sessions. A cold start requires access to the pinned Hugging Face revision.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` / `GEMINI_LIVE_MODEL` | Unset / `gemini-3.8-live` | Server-only Live credentials and model |
+| `HAWA_ENABLE_VOICE` | Off on Vercel, on locally | Set to `0` to hide voice controls and block session issuance. Remote Live sessions also require Redis. |
+| `HAWA_ENABLE_SHARED_LINKS` | Off on Vercel, on locally | Set to `0` to disable hosted links and acknowledgements. Copyable community briefs continue working. |
 | `REDIS_URL` | Unset | Redis or TLS Redis URL for shared caching and quotas |
 | `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | Local SQLite fallback | Durable libSQL connection for hosted shared briefs |
 | `PORT` | `4173` | Local HTTP port |
@@ -101,7 +103,7 @@ Use the directory containing `vercel.json` as the project root. The checked-in `
 | `HAWA_USE_GEMINI` | Off | Set to `1` for a separately verified Vercel AI Gateway account using runtime credentials |
 | `AI_GATEWAY_API_KEY` | Unset | Optional server-only Gemini gateway credential |
 
-With a linked Vercel project, `vercel build` produces local Build Output. An owner choosing to publish can use `vercel deploy --prod`. The current release is distributed locally. The earlier public prototype has its own URL and revision.
+The production release was staged with `vercel deploy --prod --skip-domain` and promoted after checking the homepage, feature settings, ADK planner, FLAN inference and air feed. [Production homepage](https://hawa-household-air.vercel.app) · [Repeatable demo](https://hawa-household-air.vercel.app/?demo=1)
 
 ## Assumptions, design and evidence
 

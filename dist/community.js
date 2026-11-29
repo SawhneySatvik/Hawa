@@ -31,8 +31,8 @@ export async function showSharedBrief(id) {
   const path = "/api/community?id=" + encodeURIComponent(id);
   try {
     const r = await fetch(path);
-    if (!r.ok) throw Error();
     const entry = await r.json();
+    if (!r.ok) throw Error(entry.code);
     const article = element("article", undefined, "saved-brief"),
       title = element("h3", entry.city + " · " + entry.audience);
     const count = element("p"),
@@ -72,8 +72,11 @@ export async function showSharedBrief(id) {
       button,
     );
     target.replaceChildren(article);
-  } catch {
-    target.textContent = "This community brief is unavailable or has expired.";
+  } catch (error) {
+    target.textContent =
+      error.message === "links_disabled"
+        ? "Shared links are paused. You can copy a community brief from your journal."
+        : "This community brief is unavailable or has expired.";
   }
   target.scrollIntoView({ block: "center" });
   target.tabIndex = -1;

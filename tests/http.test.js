@@ -104,3 +104,46 @@ test("local inference validates model results and handles provider failure", asy
   assert.equal(res.statusCode, 503);
   assert.equal(res.headers["Cache-Control"], "no-store");
 });
+
+test("hosted feature switches block voice issuance and shared storage even with a Gemini key", async (t) => {
+  t.after(() => {
+    for (const [name, value] of saved) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+  const names = [
+    "VERCEL",
+    "HAWA_ENABLE_VOICE",
+    "HAWA_ENABLE_SHARED_LINKS",
+    "GEMINI_API_KEY",
+  ];
+  const saved = names.map((name) => [name, process.env[name]]);
+  process.env.VERCEL = "1";
+  delete process.env.HAWA_ENABLE_VOICE;
+  delete process.env.HAWA_ENABLE_SHARED_LINKS;
+  process.env.GEMINI_API_KEY = "fixture-only";
+  assert.deepEqual(await (await fetch(base + "/api/features")).json(), {
+    voice: false,
+    sharedLinks: false,
+  });
+  assert.deepEqual(await (await fetch(base + "/api/voice")).json(), {
+    available: false,
+  });
+  const send = (path) =>
+    fetch(base + path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        city: "Delhi",
+        mode: "sample",
+        language: "en-IN",
+        audience: "School",
+      }),
+    });
+  assert.equal((await send("/api/voice")).status, 503);
+  assert.equal(
+    (await (await send("/api/community")).json()).code,
+    "links_disabled",
+  );
+});

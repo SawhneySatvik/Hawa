@@ -2,6 +2,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import air from "./api/air.js";
+import capabilities from "./api/features.js";
 import departure from "./api/departure.js";
 import community from "./api/community.js";
 import voice from "./api/voice.js";
@@ -31,6 +32,7 @@ export function server() {
       res.setHeader(key, value);
     try {
       const path = new URL(req.url, "http://localhost").pathname;
+      if (path === "/api/features") return capabilities(req, res);
       if (path === "/api/air") return await air(req, res);
       if (Object.hasOwn(handlers, path)) {
         if (

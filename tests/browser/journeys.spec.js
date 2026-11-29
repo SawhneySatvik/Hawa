@@ -258,3 +258,19 @@ test("reading, impact and departure answers stay on device and lead back to the 
   await expect(page.locator("#departure")).toBeFocused();
   expect(modelRequests).toBe(0);
 });
+
+test("production can offer typed questions and copyable briefs with voice and hosted links disabled", async ({
+  page,
+}) => {
+  await page.route("**/api/features", (route) =>
+    route.fulfill({ json: { voice: false, sharedLinks: false } }),
+  );
+  await page.goto("/planner.html?demo=1");
+  await expect(page.locator("#hero-talk")).toBeHidden();
+  await expect(page.locator("#talk")).toBeHidden();
+  await expect(page.locator("#quick-query")).toBeVisible();
+  await page.locator("#share").click();
+  await expect(page.locator("#copy")).toBeVisible();
+  await expect(page.locator("#sharetext")).toHaveValue(/Delhi/);
+  await expect(page.locator("#create-link")).toBeHidden();
+});

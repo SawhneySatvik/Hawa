@@ -28,6 +28,14 @@ import "./workspace.js";
 import { showCityScene, leaveCityView } from "./city-view.js";
 
 const entry = new URLSearchParams(location.search);
+const capabilities = fetch("/api/features", {
+  signal: AbortSignal.timeout(5000),
+})
+  .then((r) => (r.ok ? r.json() : {}))
+  .catch(() => ({}));
+capabilities.then((flags) => {
+  $("talk").hidden = $("hero-talk").hidden = flags.voice !== true;
+});
 let { city, profile } = loadSettings();
 if (Object.hasOwn(cities, entry.get("city"))) {
   city = entry.get("city");
@@ -329,7 +337,7 @@ $("details").onclick = () => {
 $("share").onclick = () => {
   dialog(
     "Share today’s plan",
-    '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p><hr><p>Create a seven-day link with the city reading and one group action. Anyone with the link can acknowledge it.</p><button id="create-link" class="outline">Create shared link</button><p class="saved-brief" id="link-result" role="status"></p>',
+    '<label class="field">Who is the brief for?<select id="audience"></select></label><label class="field">Community brief<textarea id="sharetext" rows="9" readonly></textarea></label><button id="copy" class="primary">Copy brief</button><p id="copy-status" role="status"></p><div id="link-tools" hidden><hr><p>Create a seven-day link with the city reading and one group action. Anyone with the link can acknowledge it.</p><button id="create-link" class="outline">Create shared link</button><p class="saved-brief" id="link-result" role="status"></p></div>',
   );
   setOptions(
     $("audience"),
@@ -346,7 +354,11 @@ $("share").onclick = () => {
       $("audience").value,
     );
   };
+  const tools = $("link-tools");
   attachShareLink(city, air.mode);
+  capabilities.then((flags) => {
+    tools.hidden = flags.sharedLinks !== true;
+  });
   $("audience").onchange = fill;
   fill();
   $("copy").onclick = async () => {

@@ -7,6 +7,7 @@ import {
   getBrief,
   openCommunityStore,
 } from "../lib/community-store.js";
+import { features } from "../lib/features.js";
 import { reading } from "../lib/air-service.js";
 
 export default async function community(req, res) {
@@ -16,6 +17,11 @@ export default async function community(req, res) {
     const invalid = postError(req);
     if (invalid) return json(res, invalid[0], { error: invalid[1] });
   }
+  if (!features().sharedLinks)
+    return json(res, 503, {
+      code: "links_disabled",
+      error: "Shared links are disabled on this deployment.",
+    });
   const id = new URL(req.url, "http://localhost").searchParams.get("id");
   try {
     if (req.method === "POST" && !id) {
